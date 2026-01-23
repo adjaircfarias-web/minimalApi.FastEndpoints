@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MinimalApi.Api/MinimalApi.Api.csproj" />
+    <Project Path="src/MinimalApi.Application/MinimalApi.Application.csproj" />
+    <Project Path="src/MinimalApi.Domain/MinimalApi.Domain.csproj" />
+    <Project Path="src/MinimalApi.Infrastructure/MinimalApi.Infrastructure.csproj" />
+  </Folder>
+</Solution>
