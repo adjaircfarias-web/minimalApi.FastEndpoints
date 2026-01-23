@@ -5,4 +5,7 @@
     <Project Path="src/MinimalApi.Domain/MinimalApi.Domain.csproj" />
     <Project Path="src/MinimalApi.Infrastructure/MinimalApi.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MinimalApi.Tests/MinimalApi.Tests.csproj" />
+  </Folder>
 </Solution>
