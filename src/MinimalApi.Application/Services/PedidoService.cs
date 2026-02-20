@@ -67,10 +67,10 @@ public class PedidoService : IPedidoService
             p.CustomerName,
             p.Items.Select(i => new ProdutoPedidoResponse(
                 i.Produto.ProductName,
-                i.Quantidade,
+                i.Quantity,
                 i.UnitPrice.Value
             )).ToList(),
-            p.Items.Sum(i => i.Quantidade),
+            p.Items.Sum(i => i.Quantity),
             p.TotalAmount.Value
         ));
 
@@ -106,7 +106,7 @@ public class PedidoService : IPedidoService
         foreach (var item in pedido.Items)
         {
             var produto = await _produtoRepository.GetByIdAsync(item.ProdutoId, cancellationToken);
-            produto?.IncreaseStock(item.Quantidade);
+            produto?.IncreaseStock(item.Quantity);
         }
 
         _pedidoRepository.Remove(pedido);
@@ -121,7 +121,7 @@ public class PedidoService : IPedidoService
         pedido.Items.Select(i => new ItemPedidoResponse(
             i.ProdutoId,
             i.Produto.ProductName,
-            i.Quantidade,
+            i.Quantity,
             i.UnitPrice.Value,
             i.TotalAmount.Value
         )).ToList(),

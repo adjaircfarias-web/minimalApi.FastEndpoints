@@ -9,7 +9,7 @@ public class ItemPedidoConfiguration : IEntityTypeConfiguration<ItemPedido>
 {
     public void Configure(EntityTypeBuilder<ItemPedido> builder)
     {
-        builder.ToTable("ItensPedido");
+        builder.ToTable("OrderItems");
 
         builder.HasKey(i => i.Id);
 
@@ -19,7 +19,7 @@ public class ItemPedidoConfiguration : IEntityTypeConfiguration<ItemPedido>
         builder.Property(i => i.ProdutoId)
             .IsRequired();
 
-        builder.Property(i => i.Quantidade)
+        builder.Property(i => i.Quantity)
             .IsRequired();
 
         builder.Property(i => i.UnitPrice)

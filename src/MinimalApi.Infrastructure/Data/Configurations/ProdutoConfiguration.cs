@@ -9,7 +9,7 @@ public class ProdutoConfiguration : IEntityTypeConfiguration<Produto>
 {
     public void Configure(EntityTypeBuilder<Produto> builder)
     {
-        builder.ToTable("Produtos");
+        builder.ToTable("Products");
 
         builder.HasKey(p => p.Id);
 

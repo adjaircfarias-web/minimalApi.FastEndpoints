@@ -22,7 +22,7 @@ public class ItemPedidoTests
         var item = pedido.Items.First();
         item.PedidoId.Should().Be(pedido.Id);
         item.ProdutoId.Should().Be(produto.Id);
-        item.Quantidade.Should().Be(3);
+        item.Quantity.Should().Be(3);
     }
 
     [Fact]
@@ -46,7 +46,7 @@ public class ItemPedidoTests
         pedido.AddItem(produto, 3);
 
         var item = pedido.Items.First();
-        item.Quantidade.Should().Be(5);
+        item.Quantity.Should().Be(5);
     }
 
     [Fact]

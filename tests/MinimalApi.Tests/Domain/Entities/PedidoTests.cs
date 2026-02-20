@@ -38,7 +38,7 @@ public class PedidoTests
         pedido.AddItem(produto, 2);
 
         pedido.Items.Should().HaveCount(1);
-        pedido.Items.First().Quantidade.Should().Be(2);
+        pedido.Items.First().Quantity.Should().Be(2);
         pedido.Items.First().ProdutoId.Should().Be(produto.Id);
     }
 
@@ -52,7 +52,7 @@ public class PedidoTests
         pedido.AddItem(produto, 3);
 
         pedido.Items.Should().HaveCount(1);
-        pedido.Items.First().Quantidade.Should().Be(5);
+        pedido.Items.First().Quantity.Should().Be(5);
     }
 
     [Fact]

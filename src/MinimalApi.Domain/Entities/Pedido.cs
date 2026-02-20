@@ -35,7 +35,7 @@ public class Pedido : Entity
 
         if (existingItem is not null)
         {
-            existingItem.UpdateQuantity(existingItem.Quantidade + quantity);
+            existingItem.UpdateQuantity(existingItem.Quantity + quantity);
         }
         else
         {

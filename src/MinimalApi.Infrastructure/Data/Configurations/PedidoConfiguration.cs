@@ -8,7 +8,7 @@ public class PedidoConfiguration : IEntityTypeConfiguration<Pedido>
 {
     public void Configure(EntityTypeBuilder<Pedido> builder)
     {
-        builder.ToTable("Pedidos");
+        builder.ToTable("Orders");
 
         builder.HasKey(p => p.Id);
 
