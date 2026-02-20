@@ -1,3 +1,5 @@
+using MinimalApi.Domain.ValueObjects;
+
 namespace MinimalApi.Domain.Entities;
 
 public class Order : Entity

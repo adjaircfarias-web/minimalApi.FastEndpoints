@@ -36,7 +36,7 @@ public class UpdateOrderEndpoint : Endpoint<UpdateOrderRequest, OrderResponse>
     {
         try
         {
-            var dto = new UpdateOrderRequest(req.OrderDate, req.CustomerName);
+            var dto = new Application.DTOs.Orders.UpdateOrderRequest(req.OrderDate, req.CustomerName);
             var response = await _orderService.UpdateAsync(req.Id, dto, ct);
             await HttpContext.Response.SendAsync(response, 200, cancellation: ct);
         }

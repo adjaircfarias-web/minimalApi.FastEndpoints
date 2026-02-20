@@ -39,7 +39,7 @@ public class UpdateProductEndpoint : Endpoint<UpdateProductRequest, ProductRespo
     {
         try
         {
-            var dto = new UpdateProductRequest(
+            var dto = new Application.DTOs.Products.UpdateProductRequest(
                 req.ProductName,
                 req.Price,
                 req.Quantity,
