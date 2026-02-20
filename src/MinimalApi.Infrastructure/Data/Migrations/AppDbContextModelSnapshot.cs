@@ -22,7 +22,7 @@ namespace MinimalApi.Infrastructure.Data.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("MinimalApi.Domain.Entities.ItemPedido", b =>
+            modelBuilder.Entity("MinimalApi.Domain.Entities.OrderItem", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -34,13 +34,13 @@ namespace MinimalApi.Infrastructure.Data.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<Guid>("PedidoId")
+                    b.Property<Guid>("OrderId")
                         .HasColumnType("uuid");
 
                     b.Property<decimal>("UnitPrice")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<Guid>("ProdutoId")
+                    b.Property<Guid>("ProductId")
                         .HasColumnType("uuid");
 
                     b.Property<int>("Quantity")
@@ -48,14 +48,14 @@ namespace MinimalApi.Infrastructure.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("PedidoId");
+                    b.HasIndex("OrderId");
 
-                    b.HasIndex("ProdutoId");
+                    b.HasIndex("ProductId");
 
                     b.ToTable("OrderItems", (string)null);
                 });
 
-            modelBuilder.Entity("MinimalApi.Domain.Entities.Pedido", b =>
+            modelBuilder.Entity("MinimalApi.Domain.Entities.Order", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -80,7 +80,7 @@ namespace MinimalApi.Infrastructure.Data.Migrations
                     b.ToTable("Orders", (string)null);
                 });
 
-            modelBuilder.Entity("MinimalApi.Domain.Entities.Produto", b =>
+            modelBuilder.Entity("MinimalApi.Domain.Entities.Product", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -115,28 +115,28 @@ namespace MinimalApi.Infrastructure.Data.Migrations
                     b.ToTable("Products", (string)null);
                 });
 
-            modelBuilder.Entity("MinimalApi.Domain.Entities.ItemPedido", b =>
+            modelBuilder.Entity("MinimalApi.Domain.Entities.OrderItem", b =>
                 {
-                    b.HasOne("MinimalApi.Domain.Entities.Pedido", "Pedido")
-                        .WithMany("Itens")
-                        .HasForeignKey("PedidoId")
+                    b.HasOne("MinimalApi.Domain.Entities.Order", "Order")
+                        .WithMany("Items")
+                        .HasForeignKey("OrderId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("MinimalApi.Domain.Entities.Produto", "Produto")
+                    b.HasOne("MinimalApi.Domain.Entities.Product", "Product")
                         .WithMany()
-                        .HasForeignKey("ProdutoId")
+                        .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("Pedido");
+                    b.Navigation("Order");
 
-                    b.Navigation("Produto");
+                    b.Navigation("Product");
                 });
 
-            modelBuilder.Entity("MinimalApi.Domain.Entities.Pedido", b =>
+            modelBuilder.Entity("MinimalApi.Domain.Entities.Order", b =>
                 {
-                    b.Navigation("Itens");
+                    b.Navigation("Items");
                 });
 #pragma warning restore 612, 618
         }
