@@ -13,36 +13,36 @@ public class ProdutoConfiguration : IEntityTypeConfiguration<Produto>
 
         builder.HasKey(p => p.Id);
 
-        builder.Property(p => p.NomeProduto)
+        builder.Property(p => p.ProductName)
             .IsRequired()
             .HasMaxLength(200);
 
-        builder.Property(p => p.Preco)
+        builder.Property(p => p.Price)
             .HasConversion(
-                v => v.Valor,
-                v => Dinheiro.Criar(v))
+                v => v.Value,
+                v => Money.Create(v))
             .HasColumnType("decimal(18,2)")
             .IsRequired();
 
-        builder.Property(p => p.Quantidade)
+        builder.Property(p => p.Stock)
             .HasConversion(
-                v => v.Valor,
-                v => Quantidade.Criar(v))
+                v => v.Value,
+                v => Quantity.Create(v))
             .IsRequired();
 
-        builder.Property(p => p.Valor)
+        builder.Property(p => p.Amount)
             .HasConversion(
-                v => v.Valor,
-                v => Dinheiro.Criar(v))
+                v => v.Value,
+                v => Money.Create(v))
             .HasColumnType("decimal(18,2)")
             .IsRequired();
 
-        builder.Property(p => p.Descricao)
+        builder.Property(p => p.Description)
             .HasMaxLength(1000);
 
-        builder.Property(p => p.CriadoEm)
+        builder.Property(p => p.CreatedAt)
             .IsRequired();
 
-        builder.Ignore(p => p.ItensPedido);
+        builder.Ignore(p => p.OrderItems);
     }
 }

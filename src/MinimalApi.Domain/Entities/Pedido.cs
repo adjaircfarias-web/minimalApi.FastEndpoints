@@ -4,62 +4,62 @@ namespace MinimalApi.Domain.Entities;
 
 public class Pedido : Entity
 {
-    public DateTime DataPedido { get; private set; }
-    public string NomeCliente { get; private set; } = string.Empty;
+    public DateTime OrderDate { get; private set; }
+    public string CustomerName { get; private set; } = string.Empty;
 
     private readonly List<ItemPedido> _itens = new();
-    public IReadOnlyCollection<ItemPedido> Itens => _itens.AsReadOnly();
+    public IReadOnlyCollection<ItemPedido> Items => _itens.AsReadOnly();
 
-    public Dinheiro ValorTotal => CalcularValorTotal();
+    public Money TotalAmount => CalculateTotalAmount();
 
     private Pedido() { }
 
-    public static Pedido Criar(DateTime dataPedido, string nomeCliente)
+    public static Pedido Create(DateTime orderDate, string customerName)
     {
         return new Pedido
         {
-            DataPedido = dataPedido,
-            NomeCliente = nomeCliente ?? throw new ArgumentNullException(nameof(nomeCliente))
+            OrderDate = orderDate,
+            CustomerName = customerName ?? throw new ArgumentNullException(nameof(customerName))
         };
     }
 
-    public void AdicionarItem(Produto produto, int quantidade)
+    public void AddItem(Produto produto, int quantity)
     {
         if (produto is null)
             throw new ArgumentNullException(nameof(produto));
 
-        if (quantidade <= 0)
-            throw new ArgumentException("Quantidade deve ser maior que zero.", nameof(quantidade));
+        if (quantity <= 0)
+            throw new ArgumentException("Quantity must be greater than zero.", nameof(quantity));
 
-        var itemExistente = _itens.FirstOrDefault(i => i.ProdutoId == produto.Id);
+        var existingItem = _itens.FirstOrDefault(i => i.ProdutoId == produto.Id);
 
-        if (itemExistente is not null)
+        if (existingItem is not null)
         {
-            itemExistente.AtualizarQuantidade(itemExistente.Quantidade + quantidade);
+            existingItem.UpdateQuantity(existingItem.Quantidade + quantity);
         }
         else
         {
-            var item = ItemPedido.Criar(this, produto, quantidade);
+            var item = ItemPedido.Create(this, produto, quantity);
             _itens.Add(item);
         }
     }
 
-    public void RemoverItem(Guid produtoId)
+    public void RemoveItem(Guid produtoId)
     {
         var item = _itens.FirstOrDefault(i => i.ProdutoId == produtoId);
         if (item is not null)
             _itens.Remove(item);
     }
 
-    public void Atualizar(DateTime dataPedido, string nomeCliente)
+    public void Update(DateTime orderDate, string customerName)
     {
-        DataPedido = dataPedido;
-        NomeCliente = nomeCliente ?? throw new ArgumentNullException(nameof(nomeCliente));
-        AtualizadoEm = DateTime.UtcNow;
+        OrderDate = orderDate;
+        CustomerName = customerName ?? throw new ArgumentNullException(nameof(customerName));
+        UpdatedAt = DateTime.UtcNow;
     }
 
-    private Dinheiro CalcularValorTotal()
+    private Money CalculateTotalAmount()
     {
-        return _itens.Aggregate(Dinheiro.Zero, (total, item) => total + item.ValorTotal);
+        return _itens.Aggregate(Money.Zero, (total, item) => total + item.TotalAmount);
     }
 }

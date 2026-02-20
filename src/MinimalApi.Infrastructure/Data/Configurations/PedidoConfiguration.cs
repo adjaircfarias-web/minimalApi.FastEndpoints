@@ -12,25 +12,25 @@ public class PedidoConfiguration : IEntityTypeConfiguration<Pedido>
 
         builder.HasKey(p => p.Id);
 
-        builder.Property(p => p.DataPedido)
+        builder.Property(p => p.OrderDate)
             .IsRequired();
 
-        builder.Property(p => p.NomeCliente)
+        builder.Property(p => p.CustomerName)
             .IsRequired()
             .HasMaxLength(200);
 
-        builder.Property(p => p.CriadoEm)
+        builder.Property(p => p.CreatedAt)
             .IsRequired();
 
-        builder.HasMany(p => p.Itens)
+        builder.HasMany(p => p.Items)
             .WithOne(i => i.Pedido)
             .HasForeignKey(i => i.PedidoId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        builder.Ignore(p => p.ValorTotal);
+        builder.Ignore(p => p.TotalAmount);
 
         builder.Metadata
-            .FindNavigation(nameof(Pedido.Itens))!
+            .FindNavigation(nameof(Pedido.Items))!
             .SetPropertyAccessMode(PropertyAccessMode.Field);
     }
 }

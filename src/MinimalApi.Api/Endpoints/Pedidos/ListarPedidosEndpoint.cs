@@ -8,13 +8,13 @@ namespace MinimalApi.Api.Endpoints.Pedidos;
 public class ListarPedidosRequest
 {
     [QueryParam]
-    public int Pagina { get; set; } = 1;
+    public int Page { get; set; } = 1;
 
     [QueryParam]
-    public int TamanhoPagina { get; set; } = 10;
+    public int PageSize { get; set; } = 10;
 }
 
-public class ListarPedidosEndpoint : Endpoint<ListarPedidosRequest, PaginacaoResponse<PedidoListagemResponse>>
+public class ListarPedidosEndpoint : Endpoint<ListarPedidosRequest, PaginationResponse<PedidoListagemResponse>>
 {
     private readonly IPedidoService _pedidoService;
 
@@ -29,15 +29,15 @@ public class ListarPedidosEndpoint : Endpoint<ListarPedidosRequest, PaginacaoRes
         AllowAnonymous();
         Summary(s =>
         {
-            s.Summary = "Listar pedidos com paginacao";
-            s.Description = "Retorna lista paginada de pedidos com detalhes";
+            s.Summary = "List orders with pagination";
+            s.Description = "Returns paginated list of orders with details";
         });
     }
 
     public override async Task HandleAsync(ListarPedidosRequest req, CancellationToken ct)
     {
-        var paginacao = new PaginacaoRequest(req.Pagina, req.TamanhoPagina);
-        var response = await _pedidoService.ListarPaginadoAsync(paginacao, ct);
+        var pagination = new PaginationRequest(req.Page, req.PageSize);
+        var response = await _pedidoService.GetPaginatedAsync(pagination, ct);
         await HttpContext.Response.SendAsync(response, 200, cancellation: ct);
     }
 }

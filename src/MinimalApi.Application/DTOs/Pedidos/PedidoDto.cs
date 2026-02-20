@@ -1,50 +1,50 @@
 namespace MinimalApi.Application.DTOs.Pedidos;
 
 public record PedidoRequest(
-    DateTime DataPedido,
-    string NomeCliente,
-    Guid ProdutoId,
-    int QuantidadeProduto
+    DateTime OrderDate,
+    string CustomerName,
+    Guid ProductId,
+    int ProductQuantity
 );
 
 public record AtualizarPedidoRequest(
-    DateTime DataPedido,
-    string NomeCliente
+    DateTime OrderDate,
+    string CustomerName
 );
 
 public record ItemPedidoRequest(
-    Guid ProdutoId,
-    int Quantidade
+    Guid ProductId,
+    int Quantity
 );
 
 public record PedidoResponse(
     Guid Id,
-    DateTime DataPedido,
-    string NomeCliente,
-    List<ItemPedidoResponse> Itens,
-    decimal ValorTotal,
-    DateTime CriadoEm
+    DateTime OrderDate,
+    string CustomerName,
+    List<ItemPedidoResponse> Items,
+    decimal TotalAmount,
+    DateTime CreatedAt
 );
 
 public record ItemPedidoResponse(
-    Guid ProdutoId,
-    string NomeProduto,
-    int Quantidade,
-    decimal PrecoUnitario,
-    decimal ValorTotal
+    Guid ProductId,
+    string ProductName,
+    int Quantity,
+    decimal UnitPrice,
+    decimal TotalAmount
 );
 
 public record PedidoListagemResponse(
-    Guid IdPedido,
-    DateTime DataPedido,
-    string NomeCliente,
-    List<ProdutoPedidoResponse> Produtos,
-    int QuantidadeTotal,
-    decimal ValorTotalPedido
+    Guid OrderId,
+    DateTime OrderDate,
+    string CustomerName,
+    List<ProdutoPedidoResponse> Products,
+    int TotalQuantity,
+    decimal TotalOrderAmount
 );
 
 public record ProdutoPedidoResponse(
-    string NomeProduto,
-    int Quantidade,
-    decimal ValorUnitario
+    string ProductName,
+    int Quantity,
+    decimal UnitPrice
 );

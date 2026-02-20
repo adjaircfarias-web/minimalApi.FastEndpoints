@@ -11,12 +11,12 @@ public class ItemPedido : Entity
     public Produto Produto { get; private set; } = null!;
 
     public int Quantidade { get; private set; }
-    public Dinheiro PrecoUnitario { get; private set; } = Dinheiro.Zero;
-    public Dinheiro ValorTotal => PrecoUnitario * Quantidade;
+    public Money UnitPrice { get; private set; } = Money.Zero;
+    public Money TotalAmount => UnitPrice * Quantidade;
 
     private ItemPedido() { }
 
-    internal static ItemPedido Criar(Pedido pedido, Produto produto, int quantidade)
+    internal static ItemPedido Create(Pedido pedido, Produto produto, int quantidade)
     {
         return new ItemPedido
         {
@@ -25,14 +25,14 @@ public class ItemPedido : Entity
             ProdutoId = produto.Id,
             Produto = produto,
             Quantidade = quantidade,
-            PrecoUnitario = produto.Preco
+            UnitPrice = produto.Price
         };
     }
 
-    internal void AtualizarQuantidade(int novaQuantidade)
+    internal void UpdateQuantity(int novaQuantidade)
     {
         if (novaQuantidade <= 0)
-            throw new ArgumentException("Quantidade deve ser maior que zero.", nameof(novaQuantidade));
+            throw new ArgumentException("Quantity must be greater than zero.", nameof(novaQuantidade));
 
         Quantidade = novaQuantidade;
     }

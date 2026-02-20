@@ -17,71 +17,71 @@ public class ProdutoService : IProdutoService
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<ProdutoResponse> CriarAsync(ProdutoRequest request, CancellationToken cancellationToken = default)
+    public async Task<ProdutoResponse> CreateAsync(ProdutoRequest request, CancellationToken cancellationToken = default)
     {
-        var produto = Produto.Criar(
-            request.NomeProduto,
-            request.Preco,
-            request.Quantidade,
-            request.Valor,
-            request.Descricao
+        var produto = Produto.Create(
+            request.ProductName,
+            request.Price,
+            request.Quantity,
+            request.Amount,
+            request.Description
         );
 
-        await _produtoRepository.AdicionarAsync(produto, cancellationToken);
+        await _produtoRepository.AddAsync(produto, cancellationToken);
         await _unitOfWork.CommitAsync(cancellationToken);
 
         return MapToResponse(produto);
     }
 
-    public async Task<ProdutoResponse?> ObterPorIdAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<ProdutoResponse?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
-        var produto = await _produtoRepository.ObterPorIdAsync(id, cancellationToken);
+        var produto = await _produtoRepository.GetByIdAsync(id, cancellationToken);
         return produto is null ? null : MapToResponse(produto);
     }
 
-    public async Task<IEnumerable<ProdutoResponse>> ObterTodosAsync(CancellationToken cancellationToken = default)
+    public async Task<IEnumerable<ProdutoResponse>> GetAllAsync(CancellationToken cancellationToken = default)
     {
-        var produtos = await _produtoRepository.ObterTodosAsync(cancellationToken);
+        var produtos = await _produtoRepository.GetAllAsync(cancellationToken);
         return produtos.Select(MapToResponse);
     }
 
-    public async Task<ProdutoResponse> AtualizarAsync(Guid id, AtualizarProdutoRequest request, CancellationToken cancellationToken = default)
+    public async Task<ProdutoResponse> UpdateAsync(Guid id, AtualizarProdutoRequest request, CancellationToken cancellationToken = default)
     {
-        var produto = await _produtoRepository.ObterPorIdAsync(id, cancellationToken)
-            ?? throw new EntidadeNaoEncontradaException("Produto", id);
+        var produto = await _produtoRepository.GetByIdAsync(id, cancellationToken)
+            ?? throw new EntityNotFoundException("Product", id);
 
-        produto.Atualizar(
-            request.NomeProduto,
-            request.Preco,
-            request.Quantidade,
-            request.Valor,
-            request.Descricao
+        produto.Update(
+            request.ProductName,
+            request.Price,
+            request.Quantity,
+            request.Amount,
+            request.Description
         );
 
-        _produtoRepository.Atualizar(produto);
+        _produtoRepository.Update(produto);
         await _unitOfWork.CommitAsync(cancellationToken);
 
         return MapToResponse(produto);
     }
 
-    public async Task<bool> DeletarAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<bool> DeleteAsync(Guid id, CancellationToken cancellationToken = default)
     {
-        var produto = await _produtoRepository.ObterPorIdAsync(id, cancellationToken);
+        var produto = await _produtoRepository.GetByIdAsync(id, cancellationToken);
         if (produto is null) return false;
 
-        _produtoRepository.Remover(produto);
+        _produtoRepository.Remove(produto);
         await _unitOfWork.CommitAsync(cancellationToken);
         return true;
     }
 
     private static ProdutoResponse MapToResponse(Produto produto) => new(
         produto.Id,
-        produto.NomeProduto,
-        produto.Preco.Valor,
-        produto.Quantidade.Valor,
-        produto.Valor.Valor,
-        produto.Descricao,
-        produto.CriadoEm,
-        produto.AtualizadoEm
+        produto.ProductName,
+        produto.Price.Value,
+        produto.Stock.Value,
+        produto.Amount.Value,
+        produto.Description,
+        produto.CreatedAt,
+        produto.UpdatedAt
     );
 }

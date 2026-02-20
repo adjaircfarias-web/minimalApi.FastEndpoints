@@ -20,8 +20,8 @@ public class CriarPedidoEndpoint : Endpoint<PedidoRequest, PedidoResponse>
         AllowAnonymous();
         Summary(s =>
         {
-            s.Summary = "Criar novo pedido";
-            s.Description = "Cria um novo pedido validando estoque disponivel";
+            s.Summary = "Create new order";
+            s.Description = "Creates a new order validating available stock";
         });
     }
 
@@ -29,20 +29,20 @@ public class CriarPedidoEndpoint : Endpoint<PedidoRequest, PedidoResponse>
     {
         try
         {
-            var response = await _pedidoService.CriarAsync(req, ct);
+            var response = await _pedidoService.CreateAsync(req, ct);
             await HttpContext.Response.SendCreatedAtAsync<ObterPedidoEndpoint>(
                 new { id = response.Id },
                 response,
                 cancellation: ct);
         }
-        catch (EstoqueInsuficienteException ex)
+        catch (InsufficientStockException ex)
         {
             await HttpContext.Response.SendAsync(
                 new { statusCode = 400, message = ex.Message },
                 400,
                 cancellation: ct);
         }
-        catch (EntidadeNaoEncontradaException ex)
+        catch (EntityNotFoundException ex)
         {
             await HttpContext.Response.SendAsync(
                 new { statusCode = 404, message = ex.Message },

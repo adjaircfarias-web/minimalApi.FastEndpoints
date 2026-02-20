@@ -5,59 +5,59 @@ namespace MinimalApi.Tests.Domain.Entities;
 
 public class ItemPedidoTests
 {
-    private static Produto CriarProduto(decimal preco = 100m)
-        => Produto.Criar("Produto Teste", preco, 10, preco);
+    private static Produto CreateProduct(decimal price = 100m)
+        => Produto.Create("Test Product", price, 10, price);
 
-    private static Pedido CriarPedido()
-        => Pedido.Criar(DateTime.Now, "Cliente Teste");
+    private static Pedido CreateOrder()
+        => Pedido.Create(DateTime.Now, "Test Customer");
 
     [Fact]
-    public void AdicionarItem_DeveCriarItemComDadosCorretos()
+    public void AddItem_ShouldCreateItemWithCorrectData()
     {
-        var pedido = CriarPedido();
-        var produto = CriarProduto(250m);
+        var pedido = CreateOrder();
+        var produto = CreateProduct(250m);
 
-        pedido.AdicionarItem(produto, 3);
+        pedido.AddItem(produto, 3);
 
-        var item = pedido.Itens.First();
+        var item = pedido.Items.First();
         item.PedidoId.Should().Be(pedido.Id);
         item.ProdutoId.Should().Be(produto.Id);
         item.Quantidade.Should().Be(3);
     }
 
     [Fact]
-    public void AdicionarItem_DeveCapturarPrecoUnitarioDoProduto()
+    public void AddItem_ShouldCaptureUnitPriceFromProduct()
     {
-        var pedido = CriarPedido();
-        var produto = CriarProduto(199.99m);
+        var pedido = CreateOrder();
+        var produto = CreateProduct(199.99m);
 
-        pedido.AdicionarItem(produto, 1);
+        pedido.AddItem(produto, 1);
 
-        var item = pedido.Itens.First();
-        item.PrecoUnitario.Valor.Should().Be(199.99m);
+        var item = pedido.Items.First();
+        item.UnitPrice.Value.Should().Be(199.99m);
     }
 
     [Fact]
-    public void AdicionarItem_AtualizarQuantidade_ComValorPositivo_DeveAtualizar()
+    public void AddItem_UpdateQuantity_WithPositiveValue_ShouldUpdate()
     {
-        var pedido = CriarPedido();
-        var produto = CriarProduto();
-        pedido.AdicionarItem(produto, 2);
-        pedido.AdicionarItem(produto, 3); // atualiza para 5
+        var pedido = CreateOrder();
+        var produto = CreateProduct();
+        pedido.AddItem(produto, 2);
+        pedido.AddItem(produto, 3);
 
-        var item = pedido.Itens.First();
+        var item = pedido.Items.First();
         item.Quantidade.Should().Be(5);
     }
 
     [Fact]
-    public void ValorTotal_DeveCalcularPrecoVezesQuantidade()
+    public void TotalAmount_ShouldCalculatePriceTimesQuantity()
     {
-        var pedido = CriarPedido();
-        var produto = CriarProduto(50m);
+        var pedido = CreateOrder();
+        var produto = CreateProduct(50m);
 
-        pedido.AdicionarItem(produto, 4);
+        pedido.AddItem(produto, 4);
 
-        var item = pedido.Itens.First();
-        item.ValorTotal.Valor.Should().Be(200m);
+        var item = pedido.Items.First();
+        item.TotalAmount.Value.Should().Be(200m);
     }
 }

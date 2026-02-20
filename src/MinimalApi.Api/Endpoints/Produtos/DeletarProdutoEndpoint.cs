@@ -23,14 +23,14 @@ public class DeletarProdutoEndpoint : Endpoint<DeletarProdutoRequest>
         AllowAnonymous();
         Summary(s =>
         {
-            s.Summary = "Deletar produto";
-            s.Description = "Remove um produto do sistema";
+            s.Summary = "Delete product";
+            s.Description = "Removes a product from the system";
         });
     }
 
     public override async Task HandleAsync(DeletarProdutoRequest req, CancellationToken ct)
     {
-        var deleted = await _produtoService.DeletarAsync(req.Id, ct);
+        var deleted = await _produtoService.DeleteAsync(req.Id, ct);
 
         if (!deleted)
         {

@@ -5,61 +5,61 @@ namespace MinimalApi.Domain.Entities;
 
 public class Produto : Entity
 {
-    public string NomeProduto { get; private set; } = string.Empty;
-    public Dinheiro Preco { get; private set; } = Dinheiro.Zero;
-    public Quantidade Quantidade { get; private set; } = Quantidade.Zero;
-    public Dinheiro Valor { get; private set; } = Dinheiro.Zero;
-    public string? Descricao { get; private set; }
+    public string ProductName { get; private set; } = string.Empty;
+    public Money Price { get; private set; } = Money.Zero;
+    public Quantity Stock { get; private set; } = Quantity.Zero;
+    public Money Amount { get; private set; } = Money.Zero;
+    public string? Description { get; private set; }
 
-    private readonly List<ItemPedido> _itensPedido = new();
-    public IReadOnlyCollection<ItemPedido> ItensPedido => _itensPedido.AsReadOnly();
+    private readonly List<ItemPedido> _orderItems = new();
+    public IReadOnlyCollection<ItemPedido> OrderItems => _orderItems.AsReadOnly();
 
     private Produto() { }
 
-    public static Produto Criar(
-        string nomeProduto,
-        decimal preco,
-        int quantidade,
-        decimal valor,
-        string? descricao = null)
+    public static Produto Create(
+        string productName,
+        decimal price,
+        int stock,
+        decimal amount,
+        string? description = null)
     {
         return new Produto
         {
-            NomeProduto = nomeProduto ?? throw new ArgumentNullException(nameof(nomeProduto)),
-            Preco = Dinheiro.Criar(preco),
-            Quantidade = Quantidade.Criar(quantidade),
-            Valor = Dinheiro.Criar(valor),
-            Descricao = descricao
+            ProductName = productName ?? throw new ArgumentNullException(nameof(productName)),
+            Price = Money.Create(price),
+            Stock = Quantity.Create(stock),
+            Amount = Money.Create(amount),
+            Description = description
         };
     }
 
-    public void Atualizar(
-        string nomeProduto,
-        decimal preco,
-        int quantidade,
-        decimal valor,
-        string? descricao)
+    public void Update(
+        string productName,
+        decimal price,
+        int stock,
+        decimal amount,
+        string? description)
     {
-        NomeProduto = nomeProduto ?? throw new ArgumentNullException(nameof(nomeProduto));
-        Preco = Dinheiro.Criar(preco);
-        Quantidade = Quantidade.Criar(quantidade);
-        Valor = Dinheiro.Criar(valor);
-        Descricao = descricao;
-        AtualizadoEm = DateTime.UtcNow;
+        ProductName = productName ?? throw new ArgumentNullException(nameof(productName));
+        Price = Money.Create(price);
+        Stock = Quantity.Create(stock);
+        Amount = Money.Create(amount);
+        Description = description;
+        UpdatedAt = DateTime.UtcNow;
     }
 
-    public void ReduzirEstoque(int quantidade)
+    public void ReduceStock(int quantity)
     {
-        if (!Quantidade.TemEstoqueSuficiente(quantidade))
-            throw new EstoqueInsuficienteException(NomeProduto, Quantidade.Valor, quantidade);
+        if (!Stock.HasEnoughStock(quantity))
+            throw new InsufficientStockException(ProductName, Stock.Value, quantity);
 
-        Quantidade = Quantidade.Subtrair(quantidade);
-        AtualizadoEm = DateTime.UtcNow;
+        Stock = Stock.Subtract(quantity);
+        UpdatedAt = DateTime.UtcNow;
     }
 
-    public void AumentarEstoque(int quantidade)
+    public void IncreaseStock(int quantity)
     {
-        Quantidade = Quantidade.Adicionar(quantidade);
-        AtualizadoEm = DateTime.UtcNow;
+        Stock = Stock.Add(quantity);
+        UpdatedAt = DateTime.UtcNow;
     }
 }

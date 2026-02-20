@@ -19,14 +19,14 @@ public class ListarProdutosEndpoint : EndpointWithoutRequest<IEnumerable<Produto
         AllowAnonymous();
         Summary(s =>
         {
-            s.Summary = "Listar todos os produtos";
-            s.Description = "Retorna a lista completa de produtos";
+            s.Summary = "List all products";
+            s.Description = "Returns the complete list of products";
         });
     }
 
     public override async Task HandleAsync(CancellationToken ct)
     {
-        var response = await _produtoService.ObterTodosAsync(ct);
+        var response = await _produtoService.GetAllAsync(ct);
         await HttpContext.Response.SendAsync(response, 200, cancellation: ct);
     }
 }

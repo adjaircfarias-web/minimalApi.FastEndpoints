@@ -9,13 +9,13 @@ public class AtualizarPedidoValidator : Validator<AtualizarPedidoEndpointRequest
     public AtualizarPedidoValidator()
     {
         RuleFor(x => x.Id)
-            .NotEmpty().WithMessage("Id do pedido e obrigatorio.");
+            .NotEmpty().WithMessage("Order ID is required.");
 
-        RuleFor(x => x.DataPedido)
-            .NotEmpty().WithMessage("Data do pedido e obrigatoria.");
+        RuleFor(x => x.OrderDate)
+            .NotEmpty().WithMessage("Order date is required.");
 
-        RuleFor(x => x.NomeCliente)
-            .NotEmpty().WithMessage("Nome do cliente e obrigatorio.")
-            .MaximumLength(200).WithMessage("Nome do cliente deve ter no maximo 200 caracteres.");
+        RuleFor(x => x.CustomerName)
+            .NotEmpty().WithMessage("Customer name is required.")
+            .MaximumLength(200).WithMessage("Customer name must have at most 200 characters.");
     }
 }

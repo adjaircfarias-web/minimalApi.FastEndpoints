@@ -8,21 +8,21 @@ public class CriarProdutoValidator : Validator<ProdutoRequest>
 {
     public CriarProdutoValidator()
     {
-        RuleFor(x => x.NomeProduto)
-            .NotEmpty().WithMessage("Nome do produto e obrigatorio.")
-            .MaximumLength(200).WithMessage("Nome do produto deve ter no maximo 200 caracteres.");
+        RuleFor(x => x.ProductName)
+            .NotEmpty().WithMessage("Product name is required.")
+            .MaximumLength(200).WithMessage("Product name must have at most 200 characters.");
 
-        RuleFor(x => x.Preco)
-            .GreaterThan(0).WithMessage("Preco deve ser maior que zero.");
+        RuleFor(x => x.Price)
+            .GreaterThan(0).WithMessage("Price must be greater than zero.");
 
-        RuleFor(x => x.Quantidade)
-            .GreaterThanOrEqualTo(0).WithMessage("Quantidade nao pode ser negativa.");
+        RuleFor(x => x.Quantity)
+            .GreaterThanOrEqualTo(0).WithMessage("Quantity cannot be negative.");
 
-        RuleFor(x => x.Valor)
-            .GreaterThan(0).WithMessage("Valor deve ser maior que zero.");
+        RuleFor(x => x.Amount)
+            .GreaterThan(0).WithMessage("Amount must be greater than zero.");
 
-        RuleFor(x => x.Descricao)
-            .MaximumLength(1000).WithMessage("Descricao deve ter no maximo 1000 caracteres.")
-            .When(x => x.Descricao is not null);
+        RuleFor(x => x.Description)
+            .MaximumLength(1000).WithMessage("Description must have at most 1000 characters.")
+            .When(x => x.Description is not null);
     }
 }

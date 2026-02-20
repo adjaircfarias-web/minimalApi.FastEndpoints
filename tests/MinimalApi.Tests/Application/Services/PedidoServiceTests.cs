@@ -28,204 +28,204 @@ public class PedidoServiceTests
             _unitOfWorkMock.Object);
     }
 
-    private static Produto CriarProduto(string nome = "Notebook", decimal preco = 3500m, int qtd = 10)
-        => Produto.Criar(nome, preco, qtd, preco);
+    private static Produto CreateProduct(string name = "Notebook", decimal price = 3500m, int qtd = 10)
+        => Produto.Create(name, price, qtd, price);
 
     [Fact]
-    public async Task CriarAsync_ComEstoqueSuficiente_DeveCriarPedido()
+    public async Task CreateAsync_WithEnoughStock_ShouldCreateOrder()
     {
-        var produto = CriarProduto();
+        var produto = CreateProduct();
         var request = new PedidoRequest(DateTime.Now, "Joao", produto.Id, 3);
         _produtoRepositoryMock
-            .Setup(r => r.ObterPorIdAsync(produto.Id, It.IsAny<CancellationToken>()))
+            .Setup(r => r.GetByIdAsync(produto.Id, It.IsAny<CancellationToken>()))
             .ReturnsAsync(produto);
         _pedidoRepositoryMock
-            .Setup(r => r.AdicionarAsync(It.IsAny<Pedido>(), It.IsAny<CancellationToken>()))
+            .Setup(r => r.AddAsync(It.IsAny<Pedido>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync((Pedido p, CancellationToken _) => p);
 
-        var result = await _sut.CriarAsync(request);
+        var result = await _sut.CreateAsync(request);
 
-        result.NomeCliente.Should().Be("Joao");
-        result.Itens.Should().HaveCount(1);
-        result.Itens.First().Quantidade.Should().Be(3);
-        result.ValorTotal.Should().Be(10500m); // 3500 * 3
+        result.CustomerName.Should().Be("Joao");
+        result.Items.Should().HaveCount(1);
+        result.Items.First().Quantity.Should().Be(3);
+        result.TotalAmount.Should().Be(10500m);
     }
 
     [Fact]
-    public async Task CriarAsync_ComEstoqueSuficiente_DeveReduzirEstoqueDoProduto()
+    public async Task CreateAsync_WithEnoughStock_ShouldReduceProductStock()
     {
-        var produto = CriarProduto(qtd: 10);
+        var produto = CreateProduct(qtd: 10);
         var request = new PedidoRequest(DateTime.Now, "Maria", produto.Id, 4);
         _produtoRepositoryMock
-            .Setup(r => r.ObterPorIdAsync(produto.Id, It.IsAny<CancellationToken>()))
+            .Setup(r => r.GetByIdAsync(produto.Id, It.IsAny<CancellationToken>()))
             .ReturnsAsync(produto);
         _pedidoRepositoryMock
-            .Setup(r => r.AdicionarAsync(It.IsAny<Pedido>(), It.IsAny<CancellationToken>()))
+            .Setup(r => r.AddAsync(It.IsAny<Pedido>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync((Pedido p, CancellationToken _) => p);
 
-        await _sut.CriarAsync(request);
+        await _sut.CreateAsync(request);
 
-        produto.Quantidade.Valor.Should().Be(6); // 10 - 4
-        _produtoRepositoryMock.Verify(r => r.Atualizar(produto), Times.Once);
+        produto.Stock.Value.Should().Be(6);
+        _produtoRepositoryMock.Verify(r => r.Update(produto), Times.Once);
     }
 
     [Fact]
-    public async Task CriarAsync_ComProdutoInexistente_DeveLancarEntidadeNaoEncontradaException()
+    public async Task CreateAsync_WithNonExistingProduct_ShouldThrowEntityNotFoundException()
     {
         var produtoId = Guid.NewGuid();
         var request = new PedidoRequest(DateTime.Now, "Carlos", produtoId, 1);
         _produtoRepositoryMock
-            .Setup(r => r.ObterPorIdAsync(produtoId, It.IsAny<CancellationToken>()))
+            .Setup(r => r.GetByIdAsync(produtoId, It.IsAny<CancellationToken>()))
             .ReturnsAsync((Produto?)null);
 
-        var act = () => _sut.CriarAsync(request);
+        var act = () => _sut.CreateAsync(request);
 
-        await act.Should().ThrowAsync<EntidadeNaoEncontradaException>();
+        await act.Should().ThrowAsync<EntityNotFoundException>();
     }
 
     [Fact]
-    public async Task CriarAsync_ComEstoqueInsuficiente_DeveLancarEstoqueInsuficienteException()
+    public async Task CreateAsync_WithInsufficientStock_ShouldThrowInsufficientStockException()
     {
-        var produto = CriarProduto(qtd: 3);
+        var produto = CreateProduct(qtd: 3);
         var request = new PedidoRequest(DateTime.Now, "Ana", produto.Id, 10);
         _produtoRepositoryMock
-            .Setup(r => r.ObterPorIdAsync(produto.Id, It.IsAny<CancellationToken>()))
+            .Setup(r => r.GetByIdAsync(produto.Id, It.IsAny<CancellationToken>()))
             .ReturnsAsync(produto);
 
-        var act = () => _sut.CriarAsync(request);
+        var act = () => _sut.CreateAsync(request);
 
-        var ex = await act.Should().ThrowAsync<EstoqueInsuficienteException>();
-        ex.Which.QuantidadeDisponivel.Should().Be(3);
-        ex.Which.QuantidadeSolicitada.Should().Be(10);
+        var ex = await act.Should().ThrowAsync<InsufficientStockException>();
+        ex.Which.AvailableQuantity.Should().Be(3);
+        ex.Which.RequestedQuantity.Should().Be(10);
     }
 
     [Fact]
-    public async Task ObterPorIdAsync_ComIdExistente_DeveRetornarPedidoComItens()
+    public async Task GetByIdAsync_WithExistingId_ShouldReturnOrderWithItems()
     {
-        var produto = CriarProduto();
-        var pedido = Pedido.Criar(DateTime.Now, "Cliente");
-        pedido.AdicionarItem(produto, 2);
+        var produto = CreateProduct();
+        var pedido = Pedido.Create(DateTime.Now, "Customer");
+        pedido.AddItem(produto, 2);
         _pedidoRepositoryMock
-            .Setup(r => r.ObterComItensAsync(pedido.Id, It.IsAny<CancellationToken>()))
+            .Setup(r => r.GetWithItemsAsync(pedido.Id, It.IsAny<CancellationToken>()))
             .ReturnsAsync(pedido);
 
-        var result = await _sut.ObterPorIdAsync(pedido.Id);
+        var result = await _sut.GetByIdAsync(pedido.Id);
 
         result.Should().NotBeNull();
-        result!.NomeCliente.Should().Be("Cliente");
-        result.Itens.Should().HaveCount(1);
+        result!.CustomerName.Should().Be("Customer");
+        result.Items.Should().HaveCount(1);
     }
 
     [Fact]
-    public async Task ObterPorIdAsync_ComIdInexistente_DeveRetornarNull()
+    public async Task GetByIdAsync_WithNonExistingId_ShouldReturnNull()
     {
         _pedidoRepositoryMock
-            .Setup(r => r.ObterComItensAsync(It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
+            .Setup(r => r.GetWithItemsAsync(It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync((Pedido?)null);
 
-        var result = await _sut.ObterPorIdAsync(Guid.NewGuid());
+        var result = await _sut.GetByIdAsync(Guid.NewGuid());
 
         result.Should().BeNull();
     }
 
     [Fact]
-    public async Task ListarPaginadoAsync_DeveRetornarDadosPaginados()
+    public async Task GetPaginatedAsync_ShouldReturnPaginatedData()
     {
-        var produto = CriarProduto();
-        var pedido1 = Pedido.Criar(DateTime.Now, "Cliente 1");
-        pedido1.AdicionarItem(produto, 1);
-        var pedido2 = Pedido.Criar(DateTime.Now, "Cliente 2");
-        pedido2.AdicionarItem(produto, 2);
+        var produto = CreateProduct();
+        var pedido1 = Pedido.Create(DateTime.Now, "Customer 1");
+        pedido1.AddItem(produto, 1);
+        var pedido2 = Pedido.Create(DateTime.Now, "Customer 2");
+        pedido2.AddItem(produto, 2);
         var pedidos = new List<Pedido> { pedido1, pedido2 };
         _pedidoRepositoryMock
-            .Setup(r => r.ObterPaginadoAsync(1, 10, It.IsAny<CancellationToken>()))
+            .Setup(r => r.GetPaginatedAsync(1, 10, It.IsAny<CancellationToken>()))
             .ReturnsAsync((pedidos.AsEnumerable(), 2));
-        var request = new PaginacaoRequest(1, 10);
+        var request = new PaginationRequest(1, 10);
 
-        var result = await _sut.ListarPaginadoAsync(request);
+        var result = await _sut.GetPaginatedAsync(request);
 
-        result.Dados.Should().HaveCount(2);
-        result.TotalRegistros.Should().Be(2);
-        result.PaginaAtual.Should().Be(1);
+        result.Data.Should().HaveCount(2);
+        result.TotalRecords.Should().Be(2);
+        result.CurrentPage.Should().Be(1);
     }
 
     [Fact]
-    public async Task ListarPaginadoAsync_DeveCalcularTotalPaginasCorretamente()
+    public async Task GetPaginatedAsync_ShouldCalculateTotalPagesCorrectly()
     {
-        var produto = CriarProduto();
-        var pedido = Pedido.Criar(DateTime.Now, "Cliente");
-        pedido.AdicionarItem(produto, 1);
+        var produto = CreateProduct();
+        var pedido = Pedido.Create(DateTime.Now, "Customer");
+        pedido.AddItem(produto, 1);
         _pedidoRepositoryMock
-            .Setup(r => r.ObterPaginadoAsync(1, 5, It.IsAny<CancellationToken>()))
+            .Setup(r => r.GetPaginatedAsync(1, 5, It.IsAny<CancellationToken>()))
             .ReturnsAsync((new List<Pedido> { pedido }.AsEnumerable(), 12));
-        var request = new PaginacaoRequest(1, 5);
+        var request = new PaginationRequest(1, 5);
 
-        var result = await _sut.ListarPaginadoAsync(request);
+        var result = await _sut.GetPaginatedAsync(request);
 
-        result.TotalPaginas.Should().Be(3); // ceil(12/5) = 3
+        result.TotalPages.Should().Be(3);
     }
 
     [Fact]
-    public async Task AtualizarAsync_ComIdExistente_DeveAtualizarDados()
+    public async Task UpdateAsync_WithExistingId_ShouldUpdateData()
     {
-        var produto = CriarProduto();
-        var pedido = Pedido.Criar(DateTime.Now, "Original");
-        pedido.AdicionarItem(produto, 1);
+        var produto = CreateProduct();
+        var pedido = Pedido.Create(DateTime.Now, "Original");
+        pedido.AddItem(produto, 1);
         _pedidoRepositoryMock
-            .Setup(r => r.ObterComItensAsync(pedido.Id, It.IsAny<CancellationToken>()))
+            .Setup(r => r.GetWithItemsAsync(pedido.Id, It.IsAny<CancellationToken>()))
             .ReturnsAsync(pedido);
         var novaData = new DateTime(2026, 6, 15);
-        var request = new AtualizarPedidoRequest(novaData, "Atualizado");
+        var request = new AtualizarPedidoRequest(novaData, "Updated");
 
-        var result = await _sut.AtualizarAsync(pedido.Id, request);
+        var result = await _sut.UpdateAsync(pedido.Id, request);
 
-        result.NomeCliente.Should().Be("Atualizado");
-        result.DataPedido.Should().Be(novaData);
+        result.CustomerName.Should().Be("Updated");
+        result.OrderDate.Should().Be(novaData);
         _unitOfWorkMock.Verify(u => u.CommitAsync(It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Fact]
-    public async Task AtualizarAsync_ComIdInexistente_DeveLancarEntidadeNaoEncontradaException()
+    public async Task UpdateAsync_WithNonExistingId_ShouldThrowEntityNotFoundException()
     {
         _pedidoRepositoryMock
-            .Setup(r => r.ObterComItensAsync(It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
+            .Setup(r => r.GetWithItemsAsync(It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync((Pedido?)null);
-        var request = new AtualizarPedidoRequest(DateTime.Now, "Novo");
+        var request = new AtualizarPedidoRequest(DateTime.Now, "New");
 
-        var act = () => _sut.AtualizarAsync(Guid.NewGuid(), request);
+        var act = () => _sut.UpdateAsync(Guid.NewGuid(), request);
 
-        await act.Should().ThrowAsync<EntidadeNaoEncontradaException>();
+        await act.Should().ThrowAsync<EntityNotFoundException>();
     }
 
     [Fact]
-    public async Task DeletarAsync_ComIdExistente_DeveRestaurarEstoqueERemover()
+    public async Task DeleteAsync_WithExistingId_ShouldRestoreStockAndRemove()
     {
-        var produto = CriarProduto(qtd: 7);
-        var pedido = Pedido.Criar(DateTime.Now, "Cliente");
-        pedido.AdicionarItem(produto, 3);
+        var produto = CreateProduct(qtd: 7);
+        var pedido = Pedido.Create(DateTime.Now, "Customer");
+        pedido.AddItem(produto, 3);
         _pedidoRepositoryMock
-            .Setup(r => r.ObterComItensAsync(pedido.Id, It.IsAny<CancellationToken>()))
+            .Setup(r => r.GetWithItemsAsync(pedido.Id, It.IsAny<CancellationToken>()))
             .ReturnsAsync(pedido);
         _produtoRepositoryMock
-            .Setup(r => r.ObterPorIdAsync(produto.Id, It.IsAny<CancellationToken>()))
+            .Setup(r => r.GetByIdAsync(produto.Id, It.IsAny<CancellationToken>()))
             .ReturnsAsync(produto);
 
-        var result = await _sut.DeletarAsync(pedido.Id);
+        var result = await _sut.DeleteAsync(pedido.Id);
 
         result.Should().BeTrue();
-        produto.Quantidade.Valor.Should().Be(10); // 7 + 3 restaurado
-        _pedidoRepositoryMock.Verify(r => r.Remover(pedido), Times.Once);
+        produto.Stock.Value.Should().Be(10);
+        _pedidoRepositoryMock.Verify(r => r.Remove(pedido), Times.Once);
         _unitOfWorkMock.Verify(u => u.CommitAsync(It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Fact]
-    public async Task DeletarAsync_ComIdInexistente_DeveRetornarFalse()
+    public async Task DeleteAsync_WithNonExistingId_ShouldReturnFalse()
     {
         _pedidoRepositoryMock
-            .Setup(r => r.ObterComItensAsync(It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
+            .Setup(r => r.GetWithItemsAsync(It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync((Pedido?)null);
 
-        var result = await _sut.DeletarAsync(Guid.NewGuid());
+        var result = await _sut.DeleteAsync(Guid.NewGuid());
 
         result.Should().BeFalse();
     }

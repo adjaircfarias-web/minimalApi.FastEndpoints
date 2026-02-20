@@ -4,6 +4,6 @@ namespace MinimalApi.Domain.Interfaces.Repositories;
 
 public interface IProdutoRepository : IRepository<Produto>
 {
-    Task<Produto?> ObterPorNomeAsync(string nome, CancellationToken cancellationToken = default);
-    Task<IEnumerable<Produto>> ObterProdutosComEstoqueAsync(CancellationToken cancellationToken = default);
+    Task<Produto?> GetByNameAsync(string name, CancellationToken cancellationToken = default);
+    Task<IEnumerable<Produto>> GetProductsWithStockAsync(CancellationToken cancellationToken = default);
 }

@@ -17,38 +17,38 @@ public class Repository<T> : IRepository<T> where T : Entity
         _dbSet = context.Set<T>();
     }
 
-    public async Task<T?> ObterPorIdAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<T?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
         return await _dbSet.FindAsync(new object[] { id }, cancellationToken);
     }
 
-    public async Task<IEnumerable<T>> ObterTodosAsync(CancellationToken cancellationToken = default)
+    public async Task<IEnumerable<T>> GetAllAsync(CancellationToken cancellationToken = default)
     {
         return await _dbSet.AsNoTracking().ToListAsync(cancellationToken);
     }
 
-    public async Task<IEnumerable<T>> BuscarAsync(Expression<Func<T, bool>> predicado, CancellationToken cancellationToken = default)
+    public async Task<IEnumerable<T>> SearchAsync(Expression<Func<T, bool>> predicate, CancellationToken cancellationToken = default)
     {
-        return await _dbSet.AsNoTracking().Where(predicado).ToListAsync(cancellationToken);
+        return await _dbSet.AsNoTracking().Where(predicate).ToListAsync(cancellationToken);
     }
 
-    public async Task<T> AdicionarAsync(T entidade, CancellationToken cancellationToken = default)
+    public async Task<T> AddAsync(T entity, CancellationToken cancellationToken = default)
     {
-        await _dbSet.AddAsync(entidade, cancellationToken);
-        return entidade;
+        await _dbSet.AddAsync(entity, cancellationToken);
+        return entity;
     }
 
-    public void Atualizar(T entidade)
+    public void Update(T entity)
     {
-        _dbSet.Update(entidade);
+        _dbSet.Update(entity);
     }
 
-    public void Remover(T entidade)
+    public void Remove(T entity)
     {
-        _dbSet.Remove(entidade);
+        _dbSet.Remove(entity);
     }
 
-    public async Task<bool> ExisteAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<bool> ExistsAsync(Guid id, CancellationToken cancellationToken = default)
     {
         return await _dbSet.AnyAsync(e => e.Id == id, cancellationToken);
     }

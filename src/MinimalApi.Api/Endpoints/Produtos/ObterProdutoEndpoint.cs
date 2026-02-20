@@ -24,14 +24,14 @@ public class ObterProdutoEndpoint : Endpoint<ObterProdutoRequest, ProdutoRespons
         AllowAnonymous();
         Summary(s =>
         {
-            s.Summary = "Obter produto por ID";
-            s.Description = "Retorna um produto especifico pelo seu ID";
+            s.Summary = "Get product by ID";
+            s.Description = "Returns a specific product by its ID";
         });
     }
 
     public override async Task HandleAsync(ObterProdutoRequest req, CancellationToken ct)
     {
-        var response = await _produtoService.ObterPorIdAsync(req.Id, ct);
+        var response = await _produtoService.GetByIdAsync(req.Id, ct);
 
         if (response is null)
         {

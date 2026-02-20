@@ -9,16 +9,16 @@ public class ProdutoRepository : Repository<Produto>, IProdutoRepository
 {
     public ProdutoRepository(AppDbContext context) : base(context) { }
 
-    public async Task<Produto?> ObterPorNomeAsync(string nome, CancellationToken cancellationToken = default)
+    public async Task<Produto?> GetByNameAsync(string name, CancellationToken cancellationToken = default)
     {
         return await _dbSet
-            .FirstOrDefaultAsync(p => p.NomeProduto == nome, cancellationToken);
+            .FirstOrDefaultAsync(p => p.ProductName == name, cancellationToken);
     }
 
-    public async Task<IEnumerable<Produto>> ObterProdutosComEstoqueAsync(CancellationToken cancellationToken = default)
+    public async Task<IEnumerable<Produto>> GetProductsWithStockAsync(CancellationToken cancellationToken = default)
     {
         return await _dbSet
-            .Where(p => p.Quantidade.Valor > 0)
+            .Where(p => p.Stock.Value > 0)
             .AsNoTracking()
             .ToListAsync(cancellationToken);
     }

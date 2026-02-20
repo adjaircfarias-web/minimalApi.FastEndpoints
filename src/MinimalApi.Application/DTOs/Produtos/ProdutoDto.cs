@@ -1,28 +1,28 @@
 namespace MinimalApi.Application.DTOs.Produtos;
 
 public record ProdutoRequest(
-    string NomeProduto,
-    decimal Preco,
-    int Quantidade,
-    decimal Valor,
-    string? Descricao
+    string ProductName,
+    decimal Price,
+    int Quantity,
+    decimal Amount,
+    string? Description
 );
 
 public record AtualizarProdutoRequest(
-    string NomeProduto,
-    decimal Preco,
-    int Quantidade,
-    decimal Valor,
-    string? Descricao
+    string ProductName,
+    decimal Price,
+    int Quantity,
+    decimal Amount,
+    string? Description
 );
 
 public record ProdutoResponse(
     Guid Id,
-    string NomeProduto,
-    decimal Preco,
-    int Quantidade,
-    decimal Valor,
-    string? Descricao,
-    DateTime CriadoEm,
-    DateTime? AtualizadoEm
+    string ProductName,
+    decimal Price,
+    int Quantity,
+    decimal Amount,
+    string? Description,
+    DateTime CreatedAt,
+    DateTime? UpdatedAt
 );

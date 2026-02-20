@@ -8,8 +8,8 @@ namespace MinimalApi.Api.Endpoints.Pedidos;
 public class AtualizarPedidoEndpointRequest
 {
     public Guid Id { get; set; }
-    public DateTime DataPedido { get; set; }
-    public string NomeCliente { get; set; } = string.Empty;
+    public DateTime OrderDate { get; set; }
+    public string CustomerName { get; set; } = string.Empty;
 }
 
 public class AtualizarPedidoEndpoint : Endpoint<AtualizarPedidoEndpointRequest, PedidoResponse>
@@ -27,8 +27,8 @@ public class AtualizarPedidoEndpoint : Endpoint<AtualizarPedidoEndpointRequest, 
         AllowAnonymous();
         Summary(s =>
         {
-            s.Summary = "Atualizar pedido";
-            s.Description = "Atualiza dados de um pedido existente";
+            s.Summary = "Update order";
+            s.Description = "Updates data of an existing order";
         });
     }
 
@@ -36,11 +36,11 @@ public class AtualizarPedidoEndpoint : Endpoint<AtualizarPedidoEndpointRequest, 
     {
         try
         {
-            var dto = new AtualizarPedidoRequest(req.DataPedido, req.NomeCliente);
-            var response = await _pedidoService.AtualizarAsync(req.Id, dto, ct);
+            var dto = new AtualizarPedidoRequest(req.OrderDate, req.CustomerName);
+            var response = await _pedidoService.UpdateAsync(req.Id, dto, ct);
             await HttpContext.Response.SendAsync(response, 200, cancellation: ct);
         }
-        catch (EntidadeNaoEncontradaException)
+        catch (EntityNotFoundException)
         {
             await HttpContext.Response.SendNotFoundAsync(ct);
         }

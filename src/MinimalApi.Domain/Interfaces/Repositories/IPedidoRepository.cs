@@ -4,10 +4,10 @@ namespace MinimalApi.Domain.Interfaces.Repositories;
 
 public interface IPedidoRepository : IRepository<Pedido>
 {
-    Task<Pedido?> ObterComItensAsync(Guid id, CancellationToken cancellationToken = default);
-    Task<(IEnumerable<Pedido> Pedidos, int TotalRegistros)> ObterPaginadoAsync(
-        int pagina,
-        int tamanhoPagina,
+    Task<Pedido?> GetWithItemsAsync(Guid id, CancellationToken cancellationToken = default);
+    Task<(IEnumerable<Pedido> Pedidos, int TotalRecords)> GetPaginatedAsync(
+        int page,
+        int pageSize,
         CancellationToken cancellationToken = default);
-    Task<IEnumerable<Pedido>> ObterPorClienteAsync(string nomeCliente, CancellationToken cancellationToken = default);
+    Task<IEnumerable<Pedido>> GetByCustomerAsync(string customerName, CancellationToken cancellationToken = default);
 }

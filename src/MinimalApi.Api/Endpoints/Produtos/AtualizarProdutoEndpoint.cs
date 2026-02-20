@@ -8,11 +8,11 @@ namespace MinimalApi.Api.Endpoints.Produtos;
 public class AtualizarProdutoEndpointRequest
 {
     public Guid Id { get; set; }
-    public string NomeProduto { get; set; } = string.Empty;
-    public decimal Preco { get; set; }
-    public int Quantidade { get; set; }
-    public decimal Valor { get; set; }
-    public string? Descricao { get; set; }
+    public string ProductName { get; set; } = string.Empty;
+    public decimal Price { get; set; }
+    public int Quantity { get; set; }
+    public decimal Amount { get; set; }
+    public string? Description { get; set; }
 }
 
 public class AtualizarProdutoEndpoint : Endpoint<AtualizarProdutoEndpointRequest, ProdutoResponse>
@@ -30,8 +30,8 @@ public class AtualizarProdutoEndpoint : Endpoint<AtualizarProdutoEndpointRequest
         AllowAnonymous();
         Summary(s =>
         {
-            s.Summary = "Atualizar produto";
-            s.Description = "Atualiza um produto existente";
+            s.Summary = "Update product";
+            s.Description = "Updates an existing product";
         });
     }
 
@@ -40,17 +40,17 @@ public class AtualizarProdutoEndpoint : Endpoint<AtualizarProdutoEndpointRequest
         try
         {
             var dto = new AtualizarProdutoRequest(
-                req.NomeProduto,
-                req.Preco,
-                req.Quantidade,
-                req.Valor,
-                req.Descricao
+                req.ProductName,
+                req.Price,
+                req.Quantity,
+                req.Amount,
+                req.Description
             );
 
-            var response = await _produtoService.AtualizarAsync(req.Id, dto, ct);
+            var response = await _produtoService.UpdateAsync(req.Id, dto, ct);
             await HttpContext.Response.SendAsync(response, 200, cancellation: ct);
         }
-        catch (EntidadeNaoEncontradaException)
+        catch (EntityNotFoundException)
         {
             await HttpContext.Response.SendNotFoundAsync(ct);
         }

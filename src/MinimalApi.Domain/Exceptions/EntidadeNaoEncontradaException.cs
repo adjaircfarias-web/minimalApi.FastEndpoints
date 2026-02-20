@@ -1,7 +1,7 @@
 namespace MinimalApi.Domain.Exceptions;
 
-public class EntidadeNaoEncontradaException : DomainException
+public class EntityNotFoundException : DomainException
 {
-    public EntidadeNaoEncontradaException(string entidade, Guid id)
-        : base($"{entidade} com Id '{id}' nao encontrado(a).") { }
+    public EntityNotFoundException(string entity, Guid id)
+        : base($"{entity} with Id '{id}' not found.") { }
 }

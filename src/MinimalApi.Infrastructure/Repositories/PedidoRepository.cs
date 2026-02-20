@@ -9,41 +9,41 @@ public class PedidoRepository : Repository<Pedido>, IPedidoRepository
 {
     public PedidoRepository(AppDbContext context) : base(context) { }
 
-    public async Task<Pedido?> ObterComItensAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<Pedido?> GetWithItemsAsync(Guid id, CancellationToken cancellationToken = default)
     {
         return await _dbSet
-            .Include(p => p.Itens)
+            .Include(p => p.Items)
                 .ThenInclude(i => i.Produto)
             .FirstOrDefaultAsync(p => p.Id == id, cancellationToken);
     }
 
-    public async Task<(IEnumerable<Pedido> Pedidos, int TotalRegistros)> ObterPaginadoAsync(
-        int pagina,
-        int tamanhoPagina,
+    public async Task<(IEnumerable<Pedido> Pedidos, int TotalRecords)> GetPaginatedAsync(
+        int page,
+        int pageSize,
         CancellationToken cancellationToken = default)
     {
         var query = _dbSet
-            .Include(p => p.Itens)
+            .Include(p => p.Items)
                 .ThenInclude(i => i.Produto)
-            .OrderByDescending(p => p.DataPedido)
+            .OrderByDescending(p => p.OrderDate)
             .AsNoTracking();
 
-        var totalRegistros = await query.CountAsync(cancellationToken);
+        var totalRecords = await query.CountAsync(cancellationToken);
 
         var pedidos = await query
-            .Skip((pagina - 1) * tamanhoPagina)
-            .Take(tamanhoPagina)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
             .ToListAsync(cancellationToken);
 
-        return (pedidos, totalRegistros);
+        return (pedidos, totalRecords);
     }
 
-    public async Task<IEnumerable<Pedido>> ObterPorClienteAsync(string nomeCliente, CancellationToken cancellationToken = default)
+    public async Task<IEnumerable<Pedido>> GetByCustomerAsync(string customerName, CancellationToken cancellationToken = default)
     {
         return await _dbSet
-            .Include(p => p.Itens)
+            .Include(p => p.Items)
                 .ThenInclude(i => i.Produto)
-            .Where(p => p.NomeCliente.Contains(nomeCliente))
+            .Where(p => p.CustomerName.Contains(customerName))
             .AsNoTracking()
             .ToListAsync(cancellationToken);
     }

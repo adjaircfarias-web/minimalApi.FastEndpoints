@@ -22,14 +22,14 @@ public class ItemPedidoConfiguration : IEntityTypeConfiguration<ItemPedido>
         builder.Property(i => i.Quantidade)
             .IsRequired();
 
-        builder.Property(i => i.PrecoUnitario)
+        builder.Property(i => i.UnitPrice)
             .HasConversion(
-                v => v.Valor,
-                v => Dinheiro.Criar(v))
+                v => v.Value,
+                v => Money.Create(v))
             .HasColumnType("decimal(18,2)")
             .IsRequired();
 
-        builder.Property(i => i.CriadoEm)
+        builder.Property(i => i.CreatedAt)
             .IsRequired();
 
         builder.HasOne(i => i.Produto)
@@ -37,6 +37,6 @@ public class ItemPedidoConfiguration : IEntityTypeConfiguration<ItemPedido>
             .HasForeignKey(i => i.ProdutoId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.Ignore(i => i.ValorTotal);
+        builder.Ignore(i => i.TotalAmount);
     }
 }

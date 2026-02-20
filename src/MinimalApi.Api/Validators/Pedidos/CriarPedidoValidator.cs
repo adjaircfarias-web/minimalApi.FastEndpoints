@@ -8,17 +8,17 @@ public class CriarPedidoValidator : Validator<PedidoRequest>
 {
     public CriarPedidoValidator()
     {
-        RuleFor(x => x.DataPedido)
-            .NotEmpty().WithMessage("Data do pedido e obrigatoria.");
+        RuleFor(x => x.OrderDate)
+            .NotEmpty().WithMessage("Order date is required.");
 
-        RuleFor(x => x.NomeCliente)
-            .NotEmpty().WithMessage("Nome do cliente e obrigatorio.")
-            .MaximumLength(200).WithMessage("Nome do cliente deve ter no maximo 200 caracteres.");
+        RuleFor(x => x.CustomerName)
+            .NotEmpty().WithMessage("Customer name is required.")
+            .MaximumLength(200).WithMessage("Customer name must have at most 200 characters.");
 
-        RuleFor(x => x.ProdutoId)
-            .NotEmpty().WithMessage("Produto e obrigatorio.");
+        RuleFor(x => x.ProductId)
+            .NotEmpty().WithMessage("Product is required.");
 
-        RuleFor(x => x.QuantidadeProduto)
-            .GreaterThan(0).WithMessage("Quantidade do produto deve ser maior que zero.");
+        RuleFor(x => x.ProductQuantity)
+            .GreaterThan(0).WithMessage("Product quantity must be greater than zero.");
     }
 }

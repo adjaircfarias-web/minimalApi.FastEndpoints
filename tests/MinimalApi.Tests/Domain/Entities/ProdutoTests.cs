@@ -7,98 +7,98 @@ namespace MinimalApi.Tests.Domain.Entities;
 public class ProdutoTests
 {
     [Fact]
-    public void Criar_ComDadosValidos_DeveCriarProduto()
+    public void Create_WithValidData_ShouldCreateProduct()
     {
-        var produto = Produto.Criar("Notebook", 3500m, 10, 3500m, "Notebook Dell");
+        var produto = Produto.Create("Notebook", 3500m, 10, 3500m, "Notebook Dell");
 
-        produto.NomeProduto.Should().Be("Notebook");
-        produto.Preco.Valor.Should().Be(3500m);
-        produto.Quantidade.Valor.Should().Be(10);
-        produto.Valor.Valor.Should().Be(3500m);
-        produto.Descricao.Should().Be("Notebook Dell");
+        produto.ProductName.Should().Be("Notebook");
+        produto.Price.Value.Should().Be(3500m);
+        produto.Stock.Value.Should().Be(10);
+        produto.Amount.Value.Should().Be(3500m);
+        produto.Description.Should().Be("Notebook Dell");
         produto.Id.Should().NotBeEmpty();
-        produto.CriadoEm.Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(2));
+        produto.CreatedAt.Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(2));
     }
 
     [Fact]
-    public void Criar_ComNomeNulo_DeveLancarArgumentNullException()
+    public void Create_WithNullName_ShouldThrowArgumentNullException()
     {
-        var act = () => Produto.Criar(null!, 100m, 10, 100m);
+        var act = () => Produto.Create(null!, 100m, 10, 100m);
 
         act.Should().Throw<ArgumentNullException>();
     }
 
     [Fact]
-    public void Criar_ComDescricaoOpcional_DevePermitirNulo()
+    public void Create_WithOptionalDescription_ShouldAllowNull()
     {
-        var produto = Produto.Criar("Mouse", 50m, 20, 50m);
+        var produto = Produto.Create("Mouse", 50m, 20, 50m);
 
-        produto.Descricao.Should().BeNull();
+        produto.Description.Should().BeNull();
     }
 
     [Fact]
-    public void Atualizar_ComDadosValidos_DeveAtualizarProduto()
+    public void Update_WithValidData_ShouldUpdateProduct()
     {
-        var produto = Produto.Criar("Notebook", 3500m, 10, 3500m);
+        var produto = Produto.Create("Notebook", 3500m, 10, 3500m);
 
-        produto.Atualizar("Notebook Pro", 4500m, 15, 4500m, "Versao Pro");
+        produto.Update("Notebook Pro", 4500m, 15, 4500m, "Pro Version");
 
-        produto.NomeProduto.Should().Be("Notebook Pro");
-        produto.Preco.Valor.Should().Be(4500m);
-        produto.Quantidade.Valor.Should().Be(15);
-        produto.Valor.Valor.Should().Be(4500m);
-        produto.Descricao.Should().Be("Versao Pro");
+        produto.ProductName.Should().Be("Notebook Pro");
+        produto.Price.Value.Should().Be(4500m);
+        produto.Stock.Value.Should().Be(15);
+        produto.Amount.Value.Should().Be(4500m);
+        produto.Description.Should().Be("Pro Version");
     }
 
     [Fact]
-    public void Atualizar_DeveDefinirAtualizadoEm()
+    public void Update_ShouldSetUpdatedAt()
     {
-        var produto = Produto.Criar("Notebook", 3500m, 10, 3500m);
+        var produto = Produto.Create("Notebook", 3500m, 10, 3500m);
 
-        produto.Atualizar("Notebook Pro", 4500m, 15, 4500m, null);
+        produto.Update("Notebook Pro", 4500m, 15, 4500m, null);
 
-        produto.AtualizadoEm.Should().NotBeNull();
-        produto.AtualizadoEm.Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(2));
+        produto.UpdatedAt.Should().NotBeNull();
+        produto.UpdatedAt.Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(2));
     }
 
     [Fact]
-    public void ReduzirEstoque_ComEstoqueSuficiente_DeveReduzir()
+    public void ReduceStock_WithEnoughStock_ShouldReduce()
     {
-        var produto = Produto.Criar("Notebook", 3500m, 10, 3500m);
+        var produto = Produto.Create("Notebook", 3500m, 10, 3500m);
 
-        produto.ReduzirEstoque(3);
+        produto.ReduceStock(3);
 
-        produto.Quantidade.Valor.Should().Be(7);
+        produto.Stock.Value.Should().Be(7);
     }
 
     [Fact]
-    public void ReduzirEstoque_ComEstoqueInsuficiente_DeveLancarEstoqueInsuficienteException()
+    public void ReduceStock_WithInsufficientStock_ShouldThrowInsufficientStockException()
     {
-        var produto = Produto.Criar("Notebook", 3500m, 5, 3500m);
+        var produto = Produto.Create("Notebook", 3500m, 5, 3500m);
 
-        var act = () => produto.ReduzirEstoque(10);
+        var act = () => produto.ReduceStock(10);
 
-        act.Should().Throw<EstoqueInsuficienteException>()
-            .Which.NomeProduto.Should().Be("Notebook");
+        act.Should().Throw<InsufficientStockException>()
+            .Which.ProductName.Should().Be("Notebook");
     }
 
     [Fact]
-    public void AumentarEstoque_DeveAumentarQuantidade()
+    public void IncreaseStock_ShouldIncreaseQuantity()
     {
-        var produto = Produto.Criar("Notebook", 3500m, 10, 3500m);
+        var produto = Produto.Create("Notebook", 3500m, 10, 3500m);
 
-        produto.AumentarEstoque(5);
+        produto.IncreaseStock(5);
 
-        produto.Quantidade.Valor.Should().Be(15);
+        produto.Stock.Value.Should().Be(15);
     }
 
     [Fact]
-    public void AumentarEstoque_DeveDefinirAtualizadoEm()
+    public void IncreaseStock_ShouldSetUpdatedAt()
     {
-        var produto = Produto.Criar("Notebook", 3500m, 10, 3500m);
+        var produto = Produto.Create("Notebook", 3500m, 10, 3500m);
 
-        produto.AumentarEstoque(5);
+        produto.IncreaseStock(5);
 
-        produto.AtualizadoEm.Should().NotBeNull();
+        produto.UpdatedAt.Should().NotBeNull();
     }
 }

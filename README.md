@@ -1,157 +1,157 @@
 # MinimalApi FastEndpoints
 
-API RESTful construida com .NET 8 e FastEndpoints, seguindo Clean Architecture e Domain-Driven Design (DDD).
+RESTful API built with .NET 8 and FastEndpoints, following Clean Architecture and Domain-Driven Design (DDD).
 
 ---
 
-## Tecnologias
+## Technologies
 
-| Tecnologia | Versao | Finalidade |
-|------------|--------|------------|
-| .NET | 8.0 | Runtime e SDK |
-| FastEndpoints | 7.2.0 | Framework de endpoints minimal API |
-| Entity Framework Core | 8.0.10 | ORM e migrations |
-| PostgreSQL | 16 (Alpine) | Banco de dados relacional |
-| Docker Compose | - | Container do banco de dados |
-| FluentValidation | (via FastEndpoints) | Validacao de requests |
-| Swagger/OpenAPI | (via FastEndpoints.Swagger) | Documentacao interativa |
+| Technology | Version | Purpose |
+|------------|---------|----------|
+| .NET | 8.0 | Runtime and SDK |
+| FastEndpoints | 7.2.0 | Minimal API endpoint framework |
+| Entity Framework Core | 8.0.10 | ORM and migrations |
+| PostgreSQL | 16 (Alpine) | Relational database |
+| Docker Compose | - | Database container |
+| FluentValidation | (via FastEndpoints) | Request validation |
+| Swagger/OpenAPI | (via FastEndpoints.Swagger) | Interactive documentation |
 
 ---
 
-## Arquitetura
+## Architecture
 
-O projeto segue **Clean Architecture** com 4 camadas e principios **DDD** e **SOLID**:
+The project follows **Clean Architecture** with 4 layers and **DDD** and **SOLID** principles:
 
 ```
 src/
-├── MinimalApi.Domain/           # Entidades, Value Objects, Interfaces de Repositorio
-├── MinimalApi.Application/      # DTOs, Services, Interfaces de Servico
-├── MinimalApi.Infrastructure/   # DbContext, Repositories, UnitOfWork, EF Configurations
-└── MinimalApi.Api/              # Endpoints, Validators, Program.cs
+├── MinimalApi.Domain/           # Entities, Value Objects, Repository Interfaces
+├── MinimalApi.Application/      # DTOs, Services, Service Interfaces
+├── MinimalApi.Infrastructure/  # DbContext, Repositories, UnitOfWork, EF Configurations
+└── MinimalApi.Api/             # Endpoints, Validators, Program.cs
 ```
 
-**Fluxo de dependencias:**
+**Dependency flow:**
 ```
 Api --> Application --> Domain
 Api --> Infrastructure --> Application --> Domain
 ```
 
-### Patterns utilizados
+### Patterns Used
 
-- **Repository Pattern** - Abstracao de acesso a dados
-- **Unit of Work** - Gerenciamento transacional
-- **Factory Method** - Entidades criadas via metodos estaticos `Criar()`
-- **Value Objects** - `Dinheiro` e `Quantidade` encapsulam regras de dominio
-- **Aggregate Root** - `Pedido` como raiz de agregado com `ItemPedido`
+- **Repository Pattern** - Data access abstraction
+- **Unit of Work** - Transaction management
+- **Factory Method** - Entities created via static `Create()` methods
+- **Value Objects** - `Money` and `Quantity` encapsulate domain rules
+- **Aggregate Root** - `Pedido` as aggregate root with `ItemPedido`
 
 ---
 
-## Estrutura do Projeto
+## Project Structure
 
 ```
 minimalApi.FastEndpoints/
 ├── README.md
 ├── docker-compose.yml
 ├── minimalApi.FastEndpoint.slnx
-├── Plan/                                    # Documentacao do planejamento
+├── Plan/                                    # Planning documentation
 │   ├── README.md
 │   ├── USER-STORIES.md
-│   ├── FASES-IMPLEMENTACAO.md
-│   ├── ARQUITETURA.md
+│   ├── IMPLEMENTATION-PHASES.md
+│   ├── ARCHITECTURE.md
 │   └── ENDPOINTS.md
 └── src/
     ├── MinimalApi.Domain/
     │   ├── Entities/
-    │   │   ├── Entity.cs                    # Classe base (Id, CriadoEm, AtualizadoEm)
-    │   │   ├── Produto.cs                   # Entidade Produto com gestao de estoque
-    │   │   ├── Pedido.cs                    # Entidade Pedido (Aggregate Root)
-    │   │   └── ItemPedido.cs                # Entidade Item do Pedido
+    │   │   ├── Entity.cs                    # Base class (Id, CreatedAt, UpdatedAt)
+    │   │   ├── Produto.cs                   # Product entity with stock management
+    │   │   ├── Pedido.cs                   # Order entity (Aggregate Root)
+    │   │   └── ItemPedido.cs               # Order item entity
     │   ├── ValueObjects/
-    │   │   ├── Dinheiro.cs                  # Value Object monetario
-    │   │   └── Quantidade.cs                # Value Object de quantidade
+    │   │   ├── Money.cs                     # Monetary value object
+    │   │   └── Quantity.cs                 # Quantity value object
     │   ├── Exceptions/
     │   │   ├── DomainException.cs
-    │   │   ├── EstoqueInsuficienteException.cs
-    │   │   └── EntidadeNaoEncontradaException.cs
+    │   │   ├── InsufficientStockException.cs
+    │   │   └── EntityNotFoundException.cs
     │   └── Interfaces/Repositories/
-    │       ├── IRepository.cs               # Interface generica
+    │       ├── IRepository.cs               # Generic interface
     │       ├── IProdutoRepository.cs
     │       └── IPedidoRepository.cs
     ├── MinimalApi.Application/
     │   ├── DTOs/
     │   │   ├── Produtos/ProdutoDto.cs
     │   │   ├── Pedidos/PedidoDto.cs
-    │   │   └── Common/PaginacaoDto.cs
+    │   │   └── Common/PaginationDto.cs
     │   ├── Interfaces/
     │   │   ├── IUnitOfWork.cs
     │   │   ├── IProdutoService.cs
     │   │   └── IPedidoService.cs
     │   └── Services/
-    │       ├── ProdutoService.cs            # CRUD de produtos
-    │       └── PedidoService.cs             # CRUD + validacao de estoque
+    │       ├── ProdutoService.cs            # Product CRUD
+    │       └── PedidoService.cs            # CRUD + stock validation
     ├── MinimalApi.Infrastructure/
     │   ├── Data/
     │   │   ├── AppDbContext.cs
-    │   │   ├── Configurations/              # Mapeamentos EF Core
-    │   │   └── Migrations/                  # Migrations geradas
+    │   │   ├── Configurations/            # EF Core mappings
+    │   │   └── Migrations/                # Generated migrations
     │   ├── Repositories/
-    │   │   ├── Repository.cs                # Implementacao generica
+    │   │   ├── Repository.cs              # Generic implementation
     │   │   ├── ProdutoRepository.cs
     │   │   └── PedidoRepository.cs
     │   ├── UnitOfWork.cs
-    │   └── DependencyInjection.cs           # Registro de servicos
+    │   └── DependencyInjection.cs          # Service registration
     └── MinimalApi.Api/
-        ├── Program.cs                       # Configuracao da aplicacao
-        ├── appsettings.json                 # Connection string e configs
+        ├── Program.cs                       # Application configuration
+        ├── appsettings.json                 # Connection string and configs
         ├── Endpoints/
-        │   ├── Produtos/                    # 5 endpoints CRUD
-        │   └── Pedidos/                     # 5 endpoints CRUD + paginacao
+        │   ├── Produtos/                    # 5 CRUD endpoints
+        │   └── Pedidos/                    # 5 CRUD endpoints + pagination
         └── Validators/
-            ├── Produtos/                    # Validadores de produto
-            └── Pedidos/                     # Validadores de pedido
+            ├── Produtos/                    # Product validators
+            └── Pedidos/                     # Order validators
 ```
 
 ---
 
-## Pre-requisitos
+## Prerequisites
 
 - [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/)
 
 ---
 
-## Como Executar
+## How to Run
 
-### 1. Subir o banco de dados PostgreSQL
+### 1. Start PostgreSQL database
 
 ```bash
 docker compose up -d
 ```
 
-Isso cria um container PostgreSQL 16 com:
+This creates a PostgreSQL 16 container with:
 - **Host:** localhost
-- **Porta:** 5432
+- **Port:** 5432
 - **Database:** MinimalApiDb
-- **Usuario:** postgres
-- **Senha:** postgres123
+- **User:** postgres
+- **Password:** postgres123
 
-### 2. Executar a aplicacao
+### 2. Run the application
 
 ```bash
 dotnet run --project src/MinimalApi.Api
 ```
 
-As migrations sao aplicadas automaticamente na inicializacao.
+Migrations are automatically applied on startup.
 
-### 3. Acessar o Swagger
+### 3. Access Swagger
 
-Abra no navegador:
+Open in browser:
 
 ```
 http://localhost:5048/swagger
 ```
 
-### 4. Parar os servicos
+### 4. Stop services
 
 ```bash
 docker compose down
@@ -159,166 +159,166 @@ docker compose down
 
 ---
 
-## Endpoints da API
+## API Endpoints
 
 Base URL: `http://localhost:5048`
 
-### Produtos
+### Products
 
-| Metodo | Rota | Descricao |
-|--------|------|-----------|
-| POST | `/api/produtos` | Criar novo produto |
-| GET | `/api/produtos` | Listar todos os produtos |
-| GET | `/api/produtos/{id}` | Obter produto por ID |
-| PUT | `/api/produtos/{id}` | Atualizar produto |
-| DELETE | `/api/produtos/{id}` | Deletar produto |
+| Method | Route | Description |
+|--------|-------|-------------|
+| POST | `/api/produtos` | Create new product |
+| GET | `/api/produtos` | List all products |
+| GET | `/api/produtos/{id}` | Get product by ID |
+| PUT | `/api/produtos/{id}` | Update product |
+| DELETE | `/api/produtos/{id}` | Delete product |
 
-### Pedidos
+### Orders
 
-| Metodo | Rota | Descricao |
-|--------|------|-----------|
-| POST | `/api/pedidos` | Criar pedido (valida estoque) |
-| GET | `/api/pedidos` | Listar pedidos com paginacao |
-| GET | `/api/pedidos/{id}` | Obter pedido por ID |
-| PUT | `/api/pedidos/{id}` | Atualizar pedido |
-| DELETE | `/api/pedidos/{id}` | Deletar pedido (restaura estoque) |
+| Method | Route | Description |
+|--------|-------|-------------|
+| POST | `/api/pedidos` | Create order (validates stock) |
+| GET | `/api/pedidos` | List orders with pagination |
+| GET | `/api/pedidos/{id}` | Get order by ID |
+| PUT | `/api/pedidos/{id}` | Update order |
+| DELETE | `/api/pedidos/{id}` | Delete order (restores stock) |
 
 ---
 
-## Exemplos de Uso
+## Usage Examples
 
-### Criar um produto
+### Create a product
 
 ```bash
 curl -X POST http://localhost:5048/api/produtos \
   -H "Content-Type: application/json" \
   -d '{
-    "nomeProduto": "Notebook Dell",
-    "preco": 4500.00,
-    "quantidade": 10,
-    "valor": 4500.00,
-    "descricao": "Notebook Dell Inspiron 15"
+    "productName": "Notebook Dell",
+    "price": 4500.00,
+    "quantity": 10,
+    "amount": 4500.00,
+    "description": "Notebook Dell Inspiron 15"
   }'
 ```
 
-**Resposta (201 Created):**
+**Response (201 Created):**
 ```json
 {
   "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  "nomeProduto": "Notebook Dell",
-  "preco": 4500.00,
-  "quantidade": 10,
-  "valor": 4500.00,
-  "descricao": "Notebook Dell Inspiron 15",
-  "criadoEm": "2026-01-23T10:00:00Z",
-  "atualizadoEm": null
+  "productName": "Notebook Dell",
+  "price": 4500.00,
+  "quantity": 10,
+  "amount": 4500.00,
+  "description": "Notebook Dell Inspiron 15",
+  "createdAt": "2026-01-23T10:00:00Z",
+  "updatedAt": null
 }
 ```
 
-### Criar um pedido
+### Create an order
 
 ```bash
 curl -X POST http://localhost:5048/api/pedidos \
   -H "Content-Type: application/json" \
   -d '{
-    "dataPedido": "2026-01-23",
-    "nomeCliente": "Joao Silva",
-    "produtoId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-    "quantidadeProduto": 3
+    "orderDate": "2026-01-23",
+    "customerName": "John Doe",
+    "productId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "productQuantity": 3
   }'
 ```
 
-**Resposta (201 Created):**
+**Response (201 Created):**
 ```json
 {
   "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
-  "dataPedido": "2026-01-23T00:00:00",
-  "nomeCliente": "Joao Silva",
-  "itens": [
+  "orderDate": "2026-01-23T00:00:00",
+  "customerName": "John Doe",
+  "items": [
     {
-      "produtoId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-      "nomeProduto": "Notebook Dell",
-      "quantidade": 3,
-      "precoUnitario": 4500.00,
-      "valorTotal": 13500.00
+      "productId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "productName": "Notebook Dell",
+      "quantity": 3,
+      "unitPrice": 4500.00,
+      "totalAmount": 13500.00
     }
   ],
-  "valorTotal": 13500.00,
-  "criadoEm": "2026-01-23T10:05:00Z"
+  "totalAmount": 13500.00,
+  "createdAt": "2026-01-23T10:05:00Z"
 }
 ```
 
-### Pedido com estoque insuficiente
+### Order with insufficient stock
 
 ```bash
 curl -X POST http://localhost:5048/api/pedidos \
   -H "Content-Type: application/json" \
   -d '{
-    "dataPedido": "2026-01-23",
-    "nomeCliente": "Maria Santos",
-    "produtoId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-    "quantidadeProduto": 50
+    "orderDate": "2026-01-23",
+    "customerName": "Jane Doe",
+    "productId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "productQuantity": 50
   }'
 ```
 
-**Resposta (400 Bad Request):**
+**Response (400 Bad Request):**
 ```json
 {
   "statusCode": 400,
-  "message": "Estoque insuficiente para 'Notebook Dell'. Disponivel: 7, Solicitado: 50"
+  "message": "Insufficient stock for 'Notebook Dell'. Available: 7, Requested: 50"
 }
 ```
 
-### Listar pedidos com paginacao
+### List orders with pagination
 
 ```bash
-curl "http://localhost:5048/api/pedidos?Pagina=1&TamanhoPagina=10"
+curl "http://localhost:5048/api/pedidos?Page=1&PageSize=10"
 ```
 
-**Resposta (200 OK):**
+**Response (200 OK):**
 ```json
 {
-  "dados": [
+  "data": [
     {
-      "idPedido": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
-      "dataPedido": "2026-01-23T00:00:00",
-      "nomeCliente": "Joao Silva",
-      "produtos": [
+      "orderId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+      "orderDate": "2026-01-23T00:00:00",
+      "customerName": "John Doe",
+      "products": [
         {
-          "nomeProduto": "Notebook Dell",
-          "quantidade": 3,
-          "valorUnitario": 4500.00
+          "productName": "Notebook Dell",
+          "quantity": 3,
+          "unitPrice": 4500.00
         }
       ],
-      "quantidadeTotal": 3,
-      "valorTotalPedido": 13500.00
+      "totalQuantity": 3,
+      "totalOrderAmount": 13500.00
     }
   ],
-  "paginaAtual": 1,
-  "tamanhoPagina": 10,
-  "totalRegistros": 1,
-  "totalPaginas": 1
+  "currentPage": 1,
+  "pageSize": 10,
+  "totalRecords": 1,
+  "totalPages": 1
 }
 ```
 
 ---
 
-## Regras de Negocio
+## Business Rules
 
-### Produto
-- `NomeProduto`, `Preco`, `Quantidade` e `Valor` sao campos obrigatorios
-- `Descricao` e opcional
-- Quantidade nao pode ser negativa
-- Preco e Valor devem ser maiores que zero
+### Product
+- `ProductName`, `Price`, `Quantity` and `Amount` are required fields
+- `Description` is optional
+- Quantity cannot be negative
+- Price and Amount must be greater than zero
 
-### Pedido
-- `DataPedido`, `NomeCliente`, `ProdutoId` e `QuantidadeProduto` sao obrigatorios
-- Ao **criar** pedido: valida se existe estoque suficiente e reduz a quantidade do produto
-- Ao **deletar** pedido: restaura o estoque dos produtos associados
+### Order
+- `OrderDate`, `CustomerName`, `ProductId` and `ProductQuantity` are required
+- When **creating** order: validates sufficient stock and reduces product quantity
+- When **deleting** order: restores stock of associated products
 
 ---
 
-## Configuracao
+## Configuration
 
 ### Connection String (appsettings.json)
 
@@ -332,20 +332,20 @@ curl "http://localhost:5048/api/pedidos?Pagina=1&TamanhoPagina=10"
 
 ### Docker Compose
 
-O `docker-compose.yml` configura um container PostgreSQL 16 Alpine com volume persistente para os dados.
+The `docker-compose.yml` configures a PostgreSQL 16 Alpine container with persistent volume for data.
 
-### Porta da Aplicacao
+### Application Port
 
-A API roda na porta **5048** (configurada em `Properties/launchSettings.json`).
+The API runs on port **5048** (configured in `Properties/launchSettings.json`).
 
 ---
 
 ## Migrations
 
-As migrations sao aplicadas automaticamente ao iniciar a aplicacao. Para gerar novas migrations manualmente:
+Migrations are automatically applied when starting the application. To generate new migrations manually:
 
 ```bash
-dotnet ef migrations add NomeDaMigration \
+dotnet ef migrations add MigrationName \
   --project src/MinimalApi.Infrastructure \
   --startup-project src/MinimalApi.Api \
   --output-dir Data/Migrations
@@ -355,21 +355,21 @@ dotnet ef migrations add NomeDaMigration \
 
 ## Troubleshooting
 
-### Erro de build (file locking)
-Se o build falhar com erro MSB3027/MSB3021, encerre processos da API em execucao:
+### Build error (file locking)
+If build fails with MSB3027/MSB3021 error, terminate running API processes:
 ```bash
 taskkill /F /IM "MinimalApi.Api.exe"
 dotnet clean minimalApi.FastEndpoint.slnx
 dotnet build minimalApi.FastEndpoint.slnx
 ```
 
-### Erro de conexao com PostgreSQL
-Verifique se o container esta rodando:
+### PostgreSQL connection error
+Check if container is running:
 ```bash
 docker compose ps
 ```
 
-### Limpar artefatos de build
+### Clean build artifacts
 ```bash
 rm -rf src/MinimalApi.Api/bin src/MinimalApi.Api/obj
 rm -rf src/MinimalApi.Domain/bin src/MinimalApi.Domain/obj

@@ -23,109 +23,109 @@ public class PedidoService : IPedidoService
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<PedidoResponse> CriarAsync(PedidoRequest request, CancellationToken cancellationToken = default)
+    public async Task<PedidoResponse> CreateAsync(PedidoRequest request, CancellationToken cancellationToken = default)
     {
-        var produto = await _produtoRepository.ObterPorIdAsync(request.ProdutoId, cancellationToken)
-            ?? throw new EntidadeNaoEncontradaException("Produto", request.ProdutoId);
+        var produto = await _produtoRepository.GetByIdAsync(request.ProductId, cancellationToken)
+            ?? throw new EntityNotFoundException("Product", request.ProductId);
 
-        if (!produto.Quantidade.TemEstoqueSuficiente(request.QuantidadeProduto))
-            throw new EstoqueInsuficienteException(
-                produto.NomeProduto,
-                produto.Quantidade.Valor,
-                request.QuantidadeProduto);
+        if (!produto.Stock.HasEnoughStock(request.ProductQuantity))
+            throw new InsufficientStockException(
+                produto.ProductName,
+                produto.Stock.Value,
+                request.ProductQuantity);
 
-        var pedido = Pedido.Criar(request.DataPedido, request.NomeCliente);
-        pedido.AdicionarItem(produto, request.QuantidadeProduto);
+        var pedido = Pedido.Create(request.OrderDate, request.CustomerName);
+        pedido.AddItem(produto, request.ProductQuantity);
 
-        produto.ReduzirEstoque(request.QuantidadeProduto);
+        produto.ReduceStock(request.ProductQuantity);
 
-        await _pedidoRepository.AdicionarAsync(pedido, cancellationToken);
-        _produtoRepository.Atualizar(produto);
+        await _pedidoRepository.AddAsync(pedido, cancellationToken);
+        _produtoRepository.Update(produto);
         await _unitOfWork.CommitAsync(cancellationToken);
 
         return MapToResponse(pedido);
     }
 
-    public async Task<PedidoResponse?> ObterPorIdAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<PedidoResponse?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
-        var pedido = await _pedidoRepository.ObterComItensAsync(id, cancellationToken);
+        var pedido = await _pedidoRepository.GetWithItemsAsync(id, cancellationToken);
         return pedido is null ? null : MapToResponse(pedido);
     }
 
-    public async Task<PaginacaoResponse<PedidoListagemResponse>> ListarPaginadoAsync(
-        PaginacaoRequest request,
+    public async Task<PaginationResponse<PedidoListagemResponse>> GetPaginatedAsync(
+        PaginationRequest request,
         CancellationToken cancellationToken = default)
     {
-        var (pedidos, totalRegistros) = await _pedidoRepository.ObterPaginadoAsync(
-            request.Pagina,
-            request.TamanhoPagina,
+        var (pedidos, totalRecords) = await _pedidoRepository.GetPaginatedAsync(
+            request.Page,
+            request.PageSize,
             cancellationToken);
 
-        var dados = pedidos.Select(p => new PedidoListagemResponse(
+        var data = pedidos.Select(p => new PedidoListagemResponse(
             p.Id,
-            p.DataPedido,
-            p.NomeCliente,
-            p.Itens.Select(i => new ProdutoPedidoResponse(
-                i.Produto.NomeProduto,
+            p.OrderDate,
+            p.CustomerName,
+            p.Items.Select(i => new ProdutoPedidoResponse(
+                i.Produto.ProductName,
                 i.Quantidade,
-                i.PrecoUnitario.Valor
+                i.UnitPrice.Value
             )).ToList(),
-            p.Itens.Sum(i => i.Quantidade),
-            p.ValorTotal.Valor
+            p.Items.Sum(i => i.Quantidade),
+            p.TotalAmount.Value
         ));
 
-        var totalPaginas = (int)Math.Ceiling((double)totalRegistros / request.TamanhoPagina);
+        var totalPages = (int)Math.Ceiling((double)totalRecords / request.PageSize);
 
-        return new PaginacaoResponse<PedidoListagemResponse>(
-            dados,
-            request.Pagina,
-            request.TamanhoPagina,
-            totalRegistros,
-            totalPaginas
+        return new PaginationResponse<PedidoListagemResponse>(
+            data,
+            request.Page,
+            request.PageSize,
+            totalRecords,
+            totalPages
         );
     }
 
-    public async Task<PedidoResponse> AtualizarAsync(Guid id, AtualizarPedidoRequest request, CancellationToken cancellationToken = default)
+    public async Task<PedidoResponse> UpdateAsync(Guid id, AtualizarPedidoRequest request, CancellationToken cancellationToken = default)
     {
-        var pedido = await _pedidoRepository.ObterComItensAsync(id, cancellationToken)
-            ?? throw new EntidadeNaoEncontradaException("Pedido", id);
+        var pedido = await _pedidoRepository.GetWithItemsAsync(id, cancellationToken)
+            ?? throw new EntityNotFoundException("Order", id);
 
-        pedido.Atualizar(request.DataPedido, request.NomeCliente);
+        pedido.Update(request.OrderDate, request.CustomerName);
 
-        _pedidoRepository.Atualizar(pedido);
+        _pedidoRepository.Update(pedido);
         await _unitOfWork.CommitAsync(cancellationToken);
 
         return MapToResponse(pedido);
     }
 
-    public async Task<bool> DeletarAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<bool> DeleteAsync(Guid id, CancellationToken cancellationToken = default)
     {
-        var pedido = await _pedidoRepository.ObterComItensAsync(id, cancellationToken);
+        var pedido = await _pedidoRepository.GetWithItemsAsync(id, cancellationToken);
         if (pedido is null) return false;
 
-        foreach (var item in pedido.Itens)
+        foreach (var item in pedido.Items)
         {
-            var produto = await _produtoRepository.ObterPorIdAsync(item.ProdutoId, cancellationToken);
-            produto?.AumentarEstoque(item.Quantidade);
+            var produto = await _produtoRepository.GetByIdAsync(item.ProdutoId, cancellationToken);
+            produto?.IncreaseStock(item.Quantidade);
         }
 
-        _pedidoRepository.Remover(pedido);
+        _pedidoRepository.Remove(pedido);
         await _unitOfWork.CommitAsync(cancellationToken);
         return true;
     }
 
     private static PedidoResponse MapToResponse(Pedido pedido) => new(
         pedido.Id,
-        pedido.DataPedido,
-        pedido.NomeCliente,
-        pedido.Itens.Select(i => new ItemPedidoResponse(
+        pedido.OrderDate,
+        pedido.CustomerName,
+        pedido.Items.Select(i => new ItemPedidoResponse(
             i.ProdutoId,
-            i.Produto.NomeProduto,
+            i.Produto.ProductName,
             i.Quantidade,
-            i.PrecoUnitario.Valor,
-            i.ValorTotal.Valor
+            i.UnitPrice.Value,
+            i.TotalAmount.Value
         )).ToList(),
-        pedido.ValorTotal.Valor,
-        pedido.CriadoEm
+        pedido.TotalAmount.Value,
+        pedido.CreatedAt
     );
 }
