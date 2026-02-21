@@ -1,16 +1,16 @@
 namespace MinimalApi.Domain.Exceptions;
 
-public class EstoqueInsuficienteException : DomainException
+public class InsufficientStockException : DomainException
 {
-    public string NomeProduto { get; }
-    public int QuantidadeDisponivel { get; }
-    public int QuantidadeSolicitada { get; }
+    public string ProductName { get; }
+    public int AvailableQuantity { get; }
+    public int RequestedQuantity { get; }
 
-    public EstoqueInsuficienteException(string nomeProduto, int disponivel, int solicitada)
-        : base($"Estoque insuficiente para '{nomeProduto}'. Disponivel: {disponivel}, Solicitado: {solicitada}")
+    public InsufficientStockException(string productName, int available, int requested)
+        : base($"Insufficient stock for '{productName}'. Available: {available}, Requested: {requested}")
     {
-        NomeProduto = nomeProduto;
-        QuantidadeDisponivel = disponivel;
-        QuantidadeSolicitada = solicitada;
+        ProductName = productName;
+        AvailableQuantity = available;
+        RequestedQuantity = requested;
     }
 }

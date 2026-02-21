@@ -23,15 +23,15 @@ public static class DependencyInjection
 
         // Repositories
         services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
-        services.AddScoped<IProdutoRepository, ProdutoRepository>();
-        services.AddScoped<IPedidoRepository, PedidoRepository>();
+        services.AddScoped<IProductRepository, ProductRepository>();
+        services.AddScoped<IOrderRepository, OrderRepository>();
 
         // Unit of Work
         services.AddScoped<IUnitOfWork, UnitOfWork>();
 
         // Services
-        services.AddScoped<IProdutoService, ProdutoService>();
-        services.AddScoped<IPedidoService, PedidoService>();
+        services.AddScoped<IProductService, ProductService>();
+        services.AddScoped<IOrderService, OrderService>();
 
         return services;
     }

@@ -1,20 +1,20 @@
 # User Stories
 
-## Epico 1: Cadastro de Produtos
+## Epic 1: Product Management
 
-### US-001: Criar Produto
-**Como** administrador do sistema
-**Quero** cadastrar um novo produto
-**Para** disponibiliza-lo para venda em pedidos
+### US-001: Create Product
+**As** system administrator
+**I want** to register a new product
+**To** make it available for sale in orders
 
-#### Criterios de Aceitacao
-- [ ] Nome do produto e obrigatorio (max 200 caracteres)
-- [ ] Preco e obrigatorio e deve ser maior que zero
-- [ ] Quantidade e obrigatoria e nao pode ser negativa
-- [ ] Valor e obrigatorio e deve ser maior que zero
-- [ ] Descricao e opcional (max 1000 caracteres)
-- [ ] Sistema deve gerar Id unico (GUID)
-- [ ] Sistema deve registrar data de criacao
+#### Acceptance Criteria
+- [ ] Product name is required (max 200 characters)
+- [ ] Price is required and must be greater than zero
+- [ ] Quantity is required and cannot be negative
+- [ ] Amount is required and must be greater than zero
+- [ ] Description is optional (max 1000 characters)
+- [ ] System must generate unique ID (GUID)
+- [ ] System must record creation date
 
 #### Endpoint
 ```
@@ -24,11 +24,11 @@ POST /api/produtos
 #### Request Body
 ```json
 {
-  "nomeProduto": "string",
-  "preco": 0.00,
-  "quantidade": 0,
-  "valor": 0.00,
-  "descricao": "string ou null"
+  "productName": "string",
+  "price": 0.00,
+  "quantity": 0,
+  "amount": 0.00,
+  "description": "string or null"
 }
 ```
 
@@ -36,27 +36,27 @@ POST /api/produtos
 ```json
 {
   "id": "guid",
-  "nomeProduto": "string",
-  "preco": 0.00,
-  "quantidade": 0,
-  "valor": 0.00,
-  "descricao": "string",
-  "criadoEm": "datetime",
-  "atualizadoEm": null
+  "productName": "string",
+  "price": 0.00,
+  "quantity": 0,
+  "amount": 0.00,
+  "description": "string",
+  "createdAt": "datetime",
+  "updatedAt": null
 }
 ```
 
 ---
 
-### US-002: Listar Produtos
-**Como** usuario do sistema
-**Quero** visualizar todos os produtos cadastrados
-**Para** consultar informacoes e disponibilidade
+### US-002: List Products
+**As** system user
+**I want** to view all registered products
+**To** check information and availability
 
-#### Criterios de Aceitacao
-- [ ] Retornar lista completa de produtos
-- [ ] Incluir todas as informacoes do produto
-- [ ] Ordenar por data de criacao (mais recente primeiro)
+#### Acceptance Criteria
+- [ ] Return complete list of products
+- [ ] Include all product information
+- [ ] Order by creation date (most recent first)
 
 #### Endpoint
 ```
@@ -68,28 +68,28 @@ GET /api/produtos
 [
   {
     "id": "guid",
-    "nomeProduto": "string",
-    "preco": 0.00,
-    "quantidade": 0,
-    "valor": 0.00,
-    "descricao": "string",
-    "criadoEm": "datetime",
-    "atualizadoEm": "datetime"
+    "productName": "string",
+    "price": 0.00,
+    "quantity": 0,
+    "amount": 0.00,
+    "description": "string",
+    "createdAt": "datetime",
+    "updatedAt": "datetime"
   }
 ]
 ```
 
 ---
 
-### US-003: Obter Produto por ID
-**Como** usuario do sistema
-**Quero** consultar um produto especifico pelo ID
-**Para** ver seus detalhes completos
+### US-003: Get Product by ID
+**As** system user
+**I want** to query a specific product by ID
+**To** view its complete details
 
-#### Criterios de Aceitacao
-- [ ] Buscar produto pelo ID informado
-- [ ] Retornar 404 se produto nao existir
-- [ ] Retornar todas as informacoes do produto
+#### Acceptance Criteria
+- [ ] Search product by provided ID
+- [ ] Return 404 if product doesn't exist
+- [ ] Return all product information
 
 #### Endpoint
 ```
@@ -100,13 +100,13 @@ GET /api/produtos/{id}
 ```json
 {
   "id": "guid",
-  "nomeProduto": "string",
-  "preco": 0.00,
-  "quantidade": 0,
-  "valor": 0.00,
-  "descricao": "string",
-  "criadoEm": "datetime",
-  "atualizadoEm": "datetime"
+  "productName": "string",
+  "price": 0.00,
+  "quantity": 0,
+  "amount": 0.00,
+  "description": "string",
+  "createdAt": "datetime",
+  "updatedAt": "datetime"
 }
 ```
 
@@ -114,22 +114,22 @@ GET /api/produtos/{id}
 ```json
 {
   "statusCode": 404,
-  "message": "Produto nao encontrado"
+  "message": "Product not found"
 }
 ```
 
 ---
 
-### US-004: Atualizar Produto
-**Como** administrador do sistema
-**Quero** atualizar informacoes de um produto existente
-**Para** manter os dados atualizados
+### US-004: Update Product
+**As** system administrator
+**I want** to update information of an existing product
+**To** keep the data updated
 
-#### Criterios de Aceitacao
-- [ ] Validar se produto existe
-- [ ] Aplicar mesmas validacoes de criacao
-- [ ] Atualizar campo "atualizadoEm"
-- [ ] Retornar 404 se produto nao existir
+#### Acceptance Criteria
+- [ ] Validate if product exists
+- [ ] Apply same validations as creation
+- [ ] Update "updatedAt" field
+- [ ] Return 404 if product doesn't exist
 
 #### Endpoint
 ```
@@ -139,26 +139,26 @@ PUT /api/produtos/{id}
 #### Request Body
 ```json
 {
-  "nomeProduto": "string",
-  "preco": 0.00,
-  "quantidade": 0,
-  "valor": 0.00,
-  "descricao": "string ou null"
+  "productName": "string",
+  "price": 0.00,
+  "quantity": 0,
+  "amount": 0.00,
+  "description": "string or null"
 }
 ```
 
 ---
 
-### US-005: Deletar Produto
-**Como** administrador do sistema
-**Quero** remover um produto do sistema
-**Para** descontinuar produtos que nao serao mais vendidos
+### US-005: Delete Product
+**As** system administrator
+**I want** to remove a product from the system
+**To** discontinue products that will no longer be sold
 
-#### Criterios de Aceitacao
-- [ ] Validar se produto existe
-- [ ] Remover produto permanentemente
-- [ ] Retornar 404 se produto nao existir
-- [ ] Retornar 204 No Content em caso de sucesso
+#### Acceptance Criteria
+- [ ] Validate if product exists
+- [ ] Permanently remove product
+- [ ] Return 404 if product doesn't exist
+- [ ] Return 204 No Content on success
 
 #### Endpoint
 ```
@@ -167,32 +167,32 @@ DELETE /api/produtos/{id}
 
 ---
 
-## Epico 2: Cadastro de Pedidos
+## Epic 2: Order Management
 
-### US-006: Criar Pedido
-**Como** usuario do sistema
-**Quero** criar um novo pedido
-**Para** registrar uma venda de produto
+### US-006: Create Order
+**As** system user
+**I want** to create a new order
+**To** register a product sale
 
-#### Criterios de Aceitacao
-- [ ] Data do pedido e obrigatoria
-- [ ] Nome do cliente e obrigatorio (max 200 caracteres)
-- [ ] Produto e obrigatorio (deve existir no sistema)
-- [ ] Quantidade do produto e obrigatoria (maior que zero)
-- [ ] **VALIDAR ESTOQUE**: Verificar se existe quantidade suficiente do produto
-- [ ] **ATUALIZAR ESTOQUE**: Reduzir quantidade do produto apos criar pedido
-- [ ] Calcular valor total automaticamente (preco unitario x quantidade)
-- [ ] Sistema deve gerar Id unico (GUID)
+#### Acceptance Criteria
+- [ ] Order date is required
+- [ ] Customer name is required (max 200 characters)
+- [ ] Product is required (must exist in system)
+- [ ] Product quantity is required (greater than zero)
+- [ ] **VALIDATE STOCK**: Check if sufficient quantity of product exists
+- [ ] **UPDATE STOCK**: Reduce product quantity after creating order
+- [ ] Calculate total amount automatically (unit price x quantity)
+- [ ] System must generate unique ID (GUID)
 
-#### Regra de Negocio: Validacao de Estoque
+#### Business Rule: Stock Validation
 ```
-SE produto.quantidade < quantidadeSolicitada ENTAO
-    RETORNAR erro "Estoque insuficiente para '{produto}'.
-                   Disponivel: {disponivel}, Solicitado: {solicitado}"
-SENAO
-    CRIAR pedido
-    ATUALIZAR produto.quantidade = produto.quantidade - quantidadeSolicitada
-FIM
+IF product.quantity < requestedQuantity THEN
+    RETURN error "Insufficient stock for '{product}'.
+                   Available: {available}, Requested: {requested}"
+ELSE
+    CREATE order
+    UPDATE product.quantity = product.quantity - requestedQuantity
+END
 ```
 
 #### Endpoint
@@ -203,10 +203,10 @@ POST /api/pedidos
 #### Request Body
 ```json
 {
-  "dataPedido": "datetime",
-  "nomeCliente": "string",
-  "produtoId": "guid",
-  "quantidadeProduto": 0
+  "orderDate": "datetime",
+  "customerName": "string",
+  "productId": "guid",
+  "productQuantity": 0
 }
 ```
 
@@ -214,95 +214,95 @@ POST /api/pedidos
 ```json
 {
   "id": "guid",
-  "dataPedido": "datetime",
-  "nomeCliente": "string",
-  "itens": [
+  "orderDate": "datetime",
+  "customerName": "string",
+  "items": [
     {
-      "produtoId": "guid",
-      "nomeProduto": "string",
-      "quantidade": 0,
-      "precoUnitario": 0.00,
-      "valorTotal": 0.00
+      "productId": "guid",
+      "productName": "string",
+      "quantity": 0,
+      "unitPrice": 0.00,
+      "totalAmount": 0.00
     }
   ],
-  "valorTotal": 0.00,
-  "criadoEm": "datetime"
+  "totalAmount": 0.00,
+  "createdAt": "datetime"
 }
 ```
 
-#### Response (400 Bad Request - Estoque Insuficiente)
+#### Response (400 Bad Request - Insufficient Stock)
 ```json
 {
   "statusCode": 400,
-  "message": "Estoque insuficiente para 'Produto X'. Disponivel: 5, Solicitado: 10"
+  "message": "Insufficient stock for 'Product X'. Available: 5, Requested: 10"
 }
 ```
 
 ---
 
-### US-007: Listar Pedidos com Paginacao
-**Como** usuario do sistema
-**Quero** visualizar os pedidos realizados de forma paginada
-**Para** navegar pelos pedidos sem sobrecarregar o sistema
+### US-007: List Orders with Pagination
+**As** system user
+**I want** to view orders in a paginated way
+**To** navigate through orders without overloading the system
 
-#### Criterios de Aceitacao
-- [ ] Suportar parametros de paginacao (pagina, tamanhoPagina)
-- [ ] Valores padrao: pagina=1, tamanhoPagina=10
-- [ ] Retornar metadados de paginacao
+#### Acceptance Criteria
+- [ ] Support pagination parameters (page, pageSize)
+- [ ] Default values: page=1, pageSize=10
+- [ ] Return pagination metadata
 
-#### Campos de Retorno Obrigatorios
-| Campo | Descricao |
+#### Required Return Fields
+| Field | Description |
 |-------|-----------|
-| idPedido | Identificador unico do pedido |
-| dataPedido | Data em que o pedido foi realizado |
-| nomeCliente | Nome do cliente que fez o pedido |
-| produtos | Lista de produtos do pedido |
-| quantidadeTotal | Soma das quantidades de todos os itens |
-| valorTotalPedido | Valor total do pedido |
-| valorUnitario | Preco unitario de cada produto |
+| orderId | Unique order identifier |
+| orderDate | Date when order was placed |
+| customerName | Name of customer who placed the order |
+| products | List of products in the order |
+| totalQuantity | Sum of quantities of all items |
+| totalOrderAmount | Total order amount |
+| unitPrice | Unit price of each product |
 
 #### Endpoint
 ```
-GET /api/pedidos?pagina=1&tamanhoPagina=10
+GET /api/pedidos?page=1&pageSize=10
 ```
 
 #### Response (200 OK)
 ```json
 {
-  "dados": [
+  "data": [
     {
-      "idPedido": "guid",
-      "dataPedido": "datetime",
-      "nomeCliente": "string",
-      "produtos": [
+      "orderId": "guid",
+      "orderDate": "datetime",
+      "customerName": "string",
+      "products": [
         {
-          "nomeProduto": "string",
-          "quantidade": 0,
-          "valorUnitario": 0.00
+          "productName": "string",
+          "quantity": 0,
+          "unitPrice": 0.00
         }
       ],
-      "quantidadeTotal": 0,
-      "valorTotalPedido": 0.00
+      "totalQuantity": 0,
+      "totalOrderAmount": 0.00
     }
   ],
-  "paginaAtual": 1,
-  "tamanhoPagina": 10,
-  "totalRegistros": 100,
-  "totalPaginas": 10
+  "currentPage": 1,
+  "pageSize": 10,
+  "totalRecords": 100,
+  "totalPages": 10
 }
 ```
 
 ---
 
-### US-008: Obter Pedido por ID
-**Como** usuario do sistema
-**Quero** consultar um pedido especifico pelo ID
-**Para** ver todos os detalhes do pedido
+### US-008: Get Order by ID
+**As** system user
+**I want** to query a specific order by ID
+**To** view all order details
 
-#### Criterios de Aceitacao
-- [ ] Buscar pedido pelo ID informado
-- [ ] Incluir todos os itens do pedido
-- [ ] Retornar 404 se pedido nao existir
+#### Acceptance Criteria
+- [ ] Search order by provided ID
+- [ ] Include all order items
+- [ ] Return 404 if order doesn't exist
 
 #### Endpoint
 ```
@@ -311,16 +311,16 @@ GET /api/pedidos/{id}
 
 ---
 
-### US-009: Atualizar Pedido
-**Como** administrador do sistema
-**Quero** atualizar informacoes de um pedido existente
-**Para** corrigir dados do pedido
+### US-009: Update Order
+**As** system administrator
+**I want** to update information of an existing order
+**To** correct order data
 
-#### Criterios de Aceitacao
-- [ ] Validar se pedido existe
-- [ ] Permitir atualizar data e nome do cliente
-- [ ] Atualizar campo "atualizadoEm"
-- [ ] Retornar 404 se pedido nao existir
+#### Acceptance Criteria
+- [ ] Validate if order exists
+- [ ] Allow updating date and customer name
+- [ ] Update "updatedAt" field
+- [ ] Return 404 if order doesn't exist
 
 #### Endpoint
 ```
@@ -330,12 +330,12 @@ PUT /api/pedidos/{id}
 #### Request Body
 ```json
 {
-  "dataPedido": "datetime",
-  "nomeCliente": "string",
-  "itens": [
+  "orderDate": "datetime",
+  "customerName": "string",
+  "items": [
     {
-      "produtoId": "guid",
-      "quantidade": 0
+      "productId": "guid",
+      "quantity": 0
     }
   ]
 }
@@ -343,26 +343,26 @@ PUT /api/pedidos/{id}
 
 ---
 
-### US-010: Deletar Pedido
-**Como** administrador do sistema
-**Quero** remover um pedido do sistema
-**Para** cancelar pedidos incorretos
+### US-010: Delete Order
+**As** system administrator
+**I want** to remove an order from the system
+**To** cancel incorrect orders
 
-#### Criterios de Aceitacao
-- [ ] Validar se pedido existe
-- [ ] **RESTAURAR ESTOQUE**: Devolver quantidade dos produtos ao estoque
-- [ ] Remover pedido permanentemente
-- [ ] Retornar 404 se pedido nao existir
-- [ ] Retornar 204 No Content em caso de sucesso
+#### Acceptance Criteria
+- [ ] Validate if order exists
+- [ ] **RESTORE STOCK**: Return product quantities to stock
+- [ ] Permanently remove order
+- [ ] Return 404 if order doesn't exist
+- [ ] Return 204 No Content on success
 
-#### Regra de Negocio: Restauracao de Estoque
+#### Business Rule: Stock Restoration
 ```
-PARA CADA item EM pedido.itens FACA
-    produto = BUSCAR produto POR item.produtoId
-    produto.quantidade = produto.quantidade + item.quantidade
-    SALVAR produto
-FIM
-DELETAR pedido
+FOR EACH item IN order.items DO
+    product = SEARCH product BY item.productId
+    product.quantity = product.quantity + item.quantity
+    SAVE product
+END
+DELETE order
 ```
 
 #### Endpoint
@@ -372,17 +372,17 @@ DELETE /api/pedidos/{id}
 
 ---
 
-## Matriz de Rastreabilidade
+## Traceability Matrix
 
-| US | Endpoint | Entidade | Service | Validacao |
-|----|----------|----------|---------|-----------|
-| US-001 | POST /api/produtos | Produto | ProdutoService | CriarProdutoValidator |
-| US-002 | GET /api/produtos | Produto | ProdutoService | - |
-| US-003 | GET /api/produtos/{id} | Produto | ProdutoService | - |
-| US-004 | PUT /api/produtos/{id} | Produto | ProdutoService | AtualizarProdutoValidator |
-| US-005 | DELETE /api/produtos/{id} | Produto | ProdutoService | - |
-| US-006 | POST /api/pedidos | Pedido, ItemPedido | PedidoService | CriarPedidoValidator |
-| US-007 | GET /api/pedidos | Pedido | PedidoService | - |
-| US-008 | GET /api/pedidos/{id} | Pedido | PedidoService | - |
-| US-009 | PUT /api/pedidos/{id} | Pedido | PedidoService | AtualizarPedidoValidator |
-| US-010 | DELETE /api/pedidos/{id} | Pedido | PedidoService | - |
+| US | Endpoint | Entity | Service | Validation |
+|----|----------|--------|---------|-----------|
+| US-001 | POST /api/produtos | Product | ProdutoService | CriarProdutoValidator |
+| US-002 | GET /api/produtos | Product | ProdutoService | - |
+| US-003 | GET /api/produtos/{id} | Product | ProdutoService | - |
+| US-004 | PUT /api/produtos/{id} | Product | ProdutoService | AtualizarProdutoValidator |
+| US-005 | DELETE /api/produtos/{id} | Product | ProdutoService | - |
+| US-006 | POST /api/pedidos | Order, OrderItem | PedidoService | CriarPedidoValidator |
+| US-007 | GET /api/pedidos | Order | PedidoService | - |
+| US-008 | GET /api/pedidos/{id} | Order | PedidoService | - |
+| US-009 | PUT /api/pedidos/{id} | Order | PedidoService | AtualizarPedidoValidator |
+| US-010 | DELETE /api/pedidos/{id} | Order | PedidoService | - |

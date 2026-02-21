@@ -1,58 +1,58 @@
-# Plano de Implementacao - MinimalApi FastEndpoints
+# Implementation Plan - MinimalApi FastEndpoints
 
-## Visao Geral
+## Overview
 
-API REST em .NET 8 utilizando o framework FastEndpoints, com banco de dados PostgreSQL em container Docker, seguindo princípios DDD, SOLID e Clean Architecture.
+REST API in .NET 8 using the FastEndpoints framework, with PostgreSQL database in Docker container, following DDD, SOLID and Clean Architecture principles.
 
-## Indice da Documentacao
+## Documentation Index
 
-| Documento | Descricao |
+| Document | Description |
 |-----------|-----------|
-| [USER-STORIES.md](USER-STORIES.md) | User Stories detalhadas por contexto |
-| [FASES-IMPLEMENTACAO.md](FASES-IMPLEMENTACAO.md) | Fases e tarefas de implementacao |
-| [ARQUITETURA.md](ARQUITETURA.md) | Arquitetura e estrutura do projeto |
-| [ENDPOINTS.md](ENDPOINTS.md) | Documentacao dos endpoints da API |
+| [USER-STORIES.md](USER-STORIES.md) | Detailed user stories by context |
+| [IMPLEMENTATION-PHASES.md](IMPLEMENTATION-PHASES.md) | Implementation phases and tasks |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture and project structure |
+| [ENDPOINTS.md](ENDPOINTS.md) | API endpoints documentation |
 
-## Contextos de Dominio
+## Domain Contexts
 
-### 1. Cadastro de Produtos
-Gerenciamento completo de produtos com controle de estoque.
+### 1. Product Management
+Complete product management with stock control.
 
-### 2. Cadastro de Pedidos
-Gerenciamento de pedidos com validacao de estoque e paginacao.
+### 2. Order Management
+Order management with stock validation and pagination.
 
-## Stack Tecnologica
+## Technology Stack
 
-- **.NET 8** - Framework base
-- **FastEndpoints** - Framework de endpoints
+- **.NET 8** - Base framework
+- **FastEndpoints** - Endpoint framework
 - **Entity Framework Core** - ORM
-- **PostgreSQL** - Banco de dados
-- **Docker** - Containerizacao
-- **FluentValidation** - Validacoes
-- **Swagger** - Documentacao da API
+- **PostgreSQL** - Database
+- **Docker** - Containerization
+- **FluentValidation** - Validations
+- **Swagger** - API documentation
 
-## Como Executar
+## How to Run
 
 ```bash
-# Subir banco de dados
+# Start database
 docker-compose up postgres -d
 
-# Executar API
+# Run API
 dotnet run --project src/MinimalApi.Api
 
-# Acessar Swagger
+# Access Swagger
 http://localhost:5000/swagger
 ```
 
-## Estrutura do Projeto
+## Project Structure
 
 ```
 minimalApi.FastEndpoints/
-├── Plan/                            # Documentacao do projeto
-├── docker-compose.yml               # Configuracao Docker
+├── Plan/                            # Project documentation
+├── docker-compose.yml               # Docker configuration
 ├── src/
-│   ├── MinimalApi.Domain/           # Entidades e regras de negocio
-│   ├── MinimalApi.Application/      # Servicos e DTOs
-│   ├── MinimalApi.Infrastructure/   # Persistencia e repositorios
-│   └── MinimalApi.Api/              # Endpoints e configuracoes
+│   ├── MinimalApi.Domain/           # Entities and business rules
+│   ├── MinimalApi.Application/       # Services and DTOs
+│   ├── MinimalApi.Infrastructure/   # Persistence and repositories
+│   └── MinimalApi.Api/               # Endpoints and configurations
 ```

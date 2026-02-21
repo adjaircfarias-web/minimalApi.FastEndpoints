@@ -1,4 +1,4 @@
-# Endpoints da API
+# API Endpoints
 
 ## Base URL
 ```
@@ -12,10 +12,10 @@ http://localhost:5000/swagger
 
 ---
 
-## Produtos
+## Products
 
 ### POST /api/produtos
-**Descricao:** Criar novo produto
+**Description:** Create new product
 **US:** US-001
 
 #### Request
@@ -24,11 +24,11 @@ POST /api/produtos
 Content-Type: application/json
 
 {
-  "nomeProduto": "Notebook Dell",
-  "preco": 4500.00,
-  "quantidade": 50,
-  "valor": 4500.00,
-  "descricao": "Notebook Dell Inspiron 15"
+  "productName": "Notebook Dell",
+  "price": 4500.00,
+  "quantity": 50,
+  "amount": 4500.00,
+  "description": "Notebook Dell Inspiron 15"
 }
 ```
 
@@ -36,24 +36,24 @@ Content-Type: application/json
 ```json
 {
   "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  "nomeProduto": "Notebook Dell",
-  "preco": 4500.00,
-  "quantidade": 50,
-  "valor": 4500.00,
-  "descricao": "Notebook Dell Inspiron 15",
-  "criadoEm": "2026-01-22T10:00:00Z",
-  "atualizadoEm": null
+  "productName": "Notebook Dell",
+  "price": 4500.00,
+  "quantity": 50,
+  "amount": 4500.00,
+  "description": "Notebook Dell Inspiron 15",
+  "createdAt": "2026-01-22T10:00:00Z",
+  "updatedAt": null
 }
 ```
 
-#### Response 400 (Validacao)
+#### Response 400 (Validation)
 ```json
 {
   "statusCode": 400,
   "message": "One or more errors occurred.",
   "errors": {
-    "nomeProduto": ["Nome do produto e obrigatorio"],
-    "preco": ["Preco deve ser maior que zero"]
+    "productName": ["Product name is required"],
+    "price": ["Price must be greater than zero"]
   }
 }
 ```
@@ -61,7 +61,7 @@ Content-Type: application/json
 ---
 
 ### GET /api/produtos
-**Descricao:** Listar todos os produtos
+**Description:** List all products
 **US:** US-002
 
 #### Request
@@ -74,13 +74,13 @@ GET /api/produtos
 [
   {
     "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-    "nomeProduto": "Notebook Dell",
-    "preco": 4500.00,
-    "quantidade": 50,
-    "valor": 4500.00,
-    "descricao": "Notebook Dell Inspiron 15",
-    "criadoEm": "2026-01-22T10:00:00Z",
-    "atualizadoEm": null
+    "productName": "Notebook Dell",
+    "price": 4500.00,
+    "quantity": 50,
+    "amount": 4500.00,
+    "description": "Notebook Dell Inspiron 15",
+    "createdAt": "2026-01-22T10:00:00Z",
+    "updatedAt": null
   }
 ]
 ```
@@ -88,7 +88,7 @@ GET /api/produtos
 ---
 
 ### GET /api/produtos/{id}
-**Descricao:** Obter produto por ID
+**Description:** Get product by ID
 **US:** US-003
 
 #### Request
@@ -100,13 +100,13 @@ GET /api/produtos/3fa85f64-5717-4562-b3fc-2c963f66afa6
 ```json
 {
   "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  "nomeProduto": "Notebook Dell",
-  "preco": 4500.00,
-  "quantidade": 50,
-  "valor": 4500.00,
-  "descricao": "Notebook Dell Inspiron 15",
-  "criadoEm": "2026-01-22T10:00:00Z",
-  "atualizadoEm": null
+  "productName": "Notebook Dell",
+  "price": 4500.00,
+  "quantity": 50,
+  "amount": 4500.00,
+  "description": "Notebook Dell Inspiron 15",
+  "createdAt": "2026-01-22T10:00:00Z",
+  "updatedAt": null
 }
 ```
 
@@ -114,14 +114,14 @@ GET /api/produtos/3fa85f64-5717-4562-b3fc-2c963f66afa6
 ```json
 {
   "statusCode": 404,
-  "message": "Produto com Id '...' nao encontrado(a)."
+  "message": "Product with Id '...' not found."
 }
 ```
 
 ---
 
 ### PUT /api/produtos/{id}
-**Descricao:** Atualizar produto
+**Description:** Update product
 **US:** US-004
 
 #### Request
@@ -130,11 +130,11 @@ PUT /api/produtos/3fa85f64-5717-4562-b3fc-2c963f66afa6
 Content-Type: application/json
 
 {
-  "nomeProduto": "Notebook Dell Atualizado",
-  "preco": 4200.00,
-  "quantidade": 45,
-  "valor": 4200.00,
-  "descricao": "Notebook Dell Inspiron 15 - Promocao"
+  "productName": "Notebook Dell Updated",
+  "price": 4200.00,
+  "quantity": 45,
+  "amount": 4200.00,
+  "description": "Notebook Dell Inspiron 15 - Promotion"
 }
 ```
 
@@ -142,20 +142,20 @@ Content-Type: application/json
 ```json
 {
   "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  "nomeProduto": "Notebook Dell Atualizado",
-  "preco": 4200.00,
-  "quantidade": 45,
-  "valor": 4200.00,
-  "descricao": "Notebook Dell Inspiron 15 - Promocao",
-  "criadoEm": "2026-01-22T10:00:00Z",
-  "atualizadoEm": "2026-01-22T11:00:00Z"
+  "productName": "Notebook Dell Updated",
+  "price": 4200.00,
+  "quantity": 45,
+  "amount": 4200.00,
+  "description": "Notebook Dell Inspiron 15 - Promotion",
+  "createdAt": "2026-01-22T10:00:00Z",
+  "updatedAt": "2026-01-22T11:00:00Z"
 }
 ```
 
 ---
 
 ### DELETE /api/produtos/{id}
-**Descricao:** Deletar produto
+**Description:** Delete product
 **US:** US-005
 
 #### Request
@@ -172,16 +172,16 @@ No Content
 ```json
 {
   "statusCode": 404,
-  "message": "Produto com Id '...' nao encontrado(a)."
+  "message": "Product with Id '...' not found."
 }
 ```
 
 ---
 
-## Pedidos
+## Orders
 
 ### POST /api/pedidos
-**Descricao:** Criar novo pedido (com validacao de estoque)
+**Description:** Create new order (with stock validation)
 **US:** US-006
 
 #### Request
@@ -190,10 +190,10 @@ POST /api/pedidos
 Content-Type: application/json
 
 {
-  "dataPedido": "2026-01-22T10:00:00Z",
-  "nomeCliente": "Joao Silva",
-  "produtoId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  "quantidadeProduto": 2
+  "orderDate": "2026-01-22T10:00:00Z",
+  "customerName": "John Doe",
+  "productId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  "productQuantity": 2
 }
 ```
 
@@ -201,55 +201,55 @@ Content-Type: application/json
 ```json
 {
   "id": "7fa85f64-5717-4562-b3fc-2c963f66afa6",
-  "dataPedido": "2026-01-22T10:00:00Z",
-  "nomeCliente": "Joao Silva",
-  "itens": [
+  "orderDate": "2026-01-22T10:00:00Z",
+  "customerName": "John Doe",
+  "items": [
     {
-      "produtoId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-      "nomeProduto": "Notebook Dell",
-      "quantidade": 2,
-      "precoUnitario": 4500.00,
-      "valorTotal": 9000.00
+      "productId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "productName": "Notebook Dell",
+      "quantity": 2,
+      "unitPrice": 4500.00,
+      "totalAmount": 9000.00
     }
   ],
-  "valorTotal": 9000.00,
-  "criadoEm": "2026-01-22T10:00:00Z"
+  "totalAmount": 9000.00,
+  "createdAt": "2026-01-22T10:00:00Z"
 }
 ```
 
-#### Response 400 (Estoque Insuficiente)
+#### Response 400 (Insufficient Stock)
 ```json
 {
   "statusCode": 400,
   "message": "One or more errors occurred.",
   "errors": {
     "generalErrors": [
-      "Estoque insuficiente para 'Notebook Dell'. Disponivel: 5, Solicitado: 10"
+      "Insufficient stock for 'Notebook Dell'. Available: 5, Requested: 10"
     ]
   }
 }
 ```
 
-#### Response 400 (Validacao)
+#### Response 400 (Validation)
 ```json
 {
   "statusCode": 400,
   "message": "One or more errors occurred.",
   "errors": {
-    "nomeCliente": ["Nome do cliente e obrigatorio"],
-    "quantidadeProduto": ["Quantidade do produto deve ser maior que zero"]
+    "customerName": ["Customer name is required"],
+    "productQuantity": ["Product quantity must be greater than zero"]
   }
 }
 ```
 
-#### Response 404 (Produto nao encontrado)
+#### Response 404 (Product not found)
 ```json
 {
   "statusCode": 404,
   "message": "One or more errors occurred.",
   "errors": {
     "generalErrors": [
-      "Produto com Id '...' nao encontrado(a)."
+      "Product with Id '...' not found."
     ]
   }
 }
@@ -258,50 +258,50 @@ Content-Type: application/json
 ---
 
 ### GET /api/pedidos
-**Descricao:** Listar pedidos com paginacao
+**Description:** List orders with pagination
 **US:** US-007
 
 #### Request
 ```http
-GET /api/pedidos?pagina=1&tamanhoPagina=10
+GET /api/pedidos?page=1&pageSize=10
 ```
 
-#### Parametros Query String
-| Parametro | Tipo | Default | Descricao |
+#### Query String Parameters
+| Parameter | Type | Default | Description |
 |-----------|------|---------|-----------|
-| pagina | int | 1 | Numero da pagina |
-| tamanhoPagina | int | 10 | Itens por pagina |
+| page | int | 1 | Page number |
+| pageSize | int | 10 | Items per page |
 
 #### Response 200
 ```json
 {
-  "dados": [
+  "data": [
     {
-      "idPedido": "7fa85f64-5717-4562-b3fc-2c963f66afa6",
-      "dataPedido": "2026-01-22T10:00:00Z",
-      "nomeCliente": "Joao Silva",
-      "produtos": [
+      "orderId": "7fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "orderDate": "2026-01-22T10:00:00Z",
+      "customerName": "John Doe",
+      "products": [
         {
-          "nomeProduto": "Notebook Dell",
-          "quantidade": 2,
-          "valorUnitario": 4500.00
+          "productName": "Notebook Dell",
+          "quantity": 2,
+          "unitPrice": 4500.00
         }
       ],
-      "quantidadeTotal": 2,
-      "valorTotalPedido": 9000.00
+      "totalQuantity": 2,
+      "totalOrderAmount": 9000.00
     }
   ],
-  "paginaAtual": 1,
-  "tamanhoPagina": 10,
-  "totalRegistros": 25,
-  "totalPaginas": 3
+  "currentPage": 1,
+  "pageSize": 10,
+  "totalRecords": 25,
+  "totalPages": 3
 }
 ```
 
 ---
 
 ### GET /api/pedidos/{id}
-**Descricao:** Obter pedido por ID
+**Description:** Get order by ID
 **US:** US-008
 
 #### Request
@@ -313,19 +313,19 @@ GET /api/pedidos/7fa85f64-5717-4562-b3fc-2c963f66afa6
 ```json
 {
   "id": "7fa85f64-5717-4562-b3fc-2c963f66afa6",
-  "dataPedido": "2026-01-22T10:00:00Z",
-  "nomeCliente": "Joao Silva",
-  "itens": [
+  "orderDate": "2026-01-22T10:00:00Z",
+  "customerName": "John Doe",
+  "items": [
     {
-      "produtoId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-      "nomeProduto": "Notebook Dell",
-      "quantidade": 2,
-      "precoUnitario": 4500.00,
-      "valorTotal": 9000.00
+      "productId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "productName": "Notebook Dell",
+      "quantity": 2,
+      "unitPrice": 4500.00,
+      "totalAmount": 9000.00
     }
   ],
-  "valorTotal": 9000.00,
-  "criadoEm": "2026-01-22T10:00:00Z"
+  "totalAmount": 9000.00,
+  "createdAt": "2026-01-22T10:00:00Z"
 }
 ```
 
@@ -333,14 +333,14 @@ GET /api/pedidos/7fa85f64-5717-4562-b3fc-2c963f66afa6
 ```json
 {
   "statusCode": 404,
-  "message": "Pedido com Id '...' nao encontrado(a)."
+  "message": "Order with Id '...' not found."
 }
 ```
 
 ---
 
 ### PUT /api/pedidos/{id}
-**Descricao:** Atualizar pedido
+**Description:** Update order
 **US:** US-009
 
 #### Request
@@ -349,12 +349,12 @@ PUT /api/pedidos/7fa85f64-5717-4562-b3fc-2c963f66afa6
 Content-Type: application/json
 
 {
-  "dataPedido": "2026-01-22T12:00:00Z",
-  "nomeCliente": "Joao Silva Santos",
-  "itens": [
+  "orderDate": "2026-01-22T12:00:00Z",
+  "customerName": "John Doe Santos",
+  "items": [
     {
-      "produtoId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-      "quantidade": 3
+      "productId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "quantity": 3
     }
   ]
 }
@@ -364,18 +364,18 @@ Content-Type: application/json
 ```json
 {
   "id": "7fa85f64-5717-4562-b3fc-2c963f66afa6",
-  "dataPedido": "2026-01-22T12:00:00Z",
-  "nomeCliente": "Joao Silva Santos",
-  "itens": [...],
-  "valorTotal": 13500.00,
-  "criadoEm": "2026-01-22T10:00:00Z"
+  "orderDate": "2026-01-22T12:00:00Z",
+  "customerName": "John Doe Santos",
+  "items": [...],
+  "totalAmount": 13500.00,
+  "createdAt": "2026-01-22T10:00:00Z"
 }
 ```
 
 ---
 
 ### DELETE /api/pedidos/{id}
-**Descricao:** Deletar pedido (restaura estoque)
+**Description:** Delete order (restores stock)
 **US:** US-010
 
 #### Request
@@ -388,46 +388,46 @@ DELETE /api/pedidos/7fa85f64-5717-4562-b3fc-2c963f66afa6
 No Content
 ```
 
-**Efeito colateral:** Quantidade do produto restaurada no estoque.
+**Side effect:** Product quantity restored in stock.
 
 ---
 
-## Codigos de Status HTTP
+## HTTP Status Codes
 
-| Codigo | Significado | Quando Usado |
+| Code | Meaning | When Used |
 |--------|-------------|--------------|
-| 200 | OK | GET, PUT com sucesso |
-| 201 | Created | POST com sucesso |
-| 204 | No Content | DELETE com sucesso |
-| 400 | Bad Request | Validacao falhou, estoque insuficiente |
-| 404 | Not Found | Entidade nao encontrada |
-| 500 | Internal Server Error | Erro inesperado do servidor |
+| 200 | OK | GET, PUT success |
+| 201 | Created | POST success |
+| 204 | No Content | DELETE success |
+| 400 | Bad Request | Validation failed, insufficient stock |
+| 404 | Not Found | Entity not found |
+| 500 | Internal Server Error | Unexpected server error |
 
 ---
 
-## Cenarios de Teste no Swagger
+## Test Scenarios in Swagger
 
-### Cenario 1: Fluxo Completo Basico
-1. `POST /api/produtos` - Criar produto com quantidade=10
-2. `GET /api/produtos` - Verificar produto criado
-3. `POST /api/pedidos` - Criar pedido com quantidade=3
-4. `GET /api/produtos/{id}` - Verificar quantidade=7
-5. `GET /api/pedidos` - Verificar pedido na listagem
+### Scenario 1: Basic Complete Flow
+1. `POST /api/produtos` - Create product with quantity=10
+2. `GET /api/produtos` - Verify product created
+3. `POST /api/pedidos` - Create order with quantity=3
+4. `GET /api/produtos/{id}` - Verify quantity=7
+5. `GET /api/pedidos` - Verify order in listing
 
-### Cenario 2: Validacao de Estoque
-1. `POST /api/produtos` - Criar produto com quantidade=5
-2. `POST /api/pedidos` - Tentar criar pedido com quantidade=10
-3. Verificar resposta 400 com mensagem de estoque insuficiente
+### Scenario 2: Stock Validation
+1. `POST /api/produtos` - Create product with quantity=5
+2. `POST /api/pedidos` - Try to create order with quantity=10
+3. Verify 400 response with insufficient stock message
 
-### Cenario 3: Restauracao de Estoque
-1. `POST /api/produtos` - Criar produto com quantidade=10
-2. `POST /api/pedidos` - Criar pedido com quantidade=3
-3. `GET /api/produtos/{id}` - Verificar quantidade=7
-4. `DELETE /api/pedidos/{id}` - Deletar pedido
-5. `GET /api/produtos/{id}` - Verificar quantidade=10 (restaurada)
+### Scenario 3: Stock Restoration
+1. `POST /api/produtos` - Create product with quantity=10
+2. `POST /api/pedidos` - Create order with quantity=3
+3. `GET /api/produtos/{id}` - Verify quantity=7
+4. `DELETE /api/pedidos/{id}` - Delete order
+5. `GET /api/produtos/{id}` - Verify quantity=10 (restored)
 
-### Cenario 4: Paginacao
-1. Criar 25 produtos
-2. Criar 25 pedidos
-3. `GET /api/pedidos?pagina=1&tamanhoPagina=10` - Verificar 10 itens, totalPaginas=3
-4. `GET /api/pedidos?pagina=3&tamanhoPagina=10` - Verificar 5 itens
+### Scenario 4: Pagination
+1. Create 25 products
+2. Create 25 orders
+3. `GET /api/pedidos?page=1&pageSize=10` - Verify 10 items, totalPages=3
+4. `GET /api/pedidos?page=3&pageSize=10` - Verify 5 items

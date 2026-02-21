@@ -6,63 +6,63 @@ namespace MinimalApi.Tests.Domain.ValueObjects;
 public class DinheiroTests
 {
     [Fact]
-    public void Criar_ComValorPositivo_DeveCriarInstancia()
+    public void Create_WithPositiveValue_ShouldCreateInstance()
     {
-        var dinheiro = Dinheiro.Criar(100.50m);
+        var dinheiro = Money.Create(100.50m);
 
-        dinheiro.Valor.Should().Be(100.50m);
+        dinheiro.Value.Should().Be(100.50m);
     }
 
     [Fact]
-    public void Criar_ComValorZero_DeveCriarInstancia()
+    public void Create_WithZeroValue_ShouldCreateInstance()
     {
-        var dinheiro = Dinheiro.Criar(0m);
+        var dinheiro = Money.Create(0m);
 
-        dinheiro.Valor.Should().Be(0m);
+        dinheiro.Value.Should().Be(0m);
     }
 
     [Fact]
-    public void Criar_ComValorNegativo_DeveLancarArgumentException()
+    public void Create_WithNegativeValue_ShouldThrowArgumentException()
     {
-        var act = () => Dinheiro.Criar(-10m);
+        var act = () => Money.Create(-10m);
 
         act.Should().Throw<ArgumentException>()
-            .WithMessage("*negativo*");
+            .WithMessage("*negative*");
     }
 
     [Fact]
-    public void Criar_DeveArredondarPara2CasasDecimais()
+    public void Create_ShouldRoundTo2DecimalPlaces()
     {
-        var dinheiro = Dinheiro.Criar(10.999m);
+        var dinheiro = Money.Create(10.999m);
 
-        dinheiro.Valor.Should().Be(11.00m);
+        dinheiro.Value.Should().Be(11.00m);
     }
 
     [Fact]
-    public void OperadorSoma_DeveRetornarSomaCorreta()
+    public void AdditionOperator_ShouldReturnCorrectSum()
     {
-        var a = Dinheiro.Criar(10.50m);
-        var b = Dinheiro.Criar(20.30m);
+        var a = Money.Create(10.50m);
+        var b = Money.Create(20.30m);
 
         var resultado = a + b;
 
-        resultado.Valor.Should().Be(30.80m);
+        resultado.Value.Should().Be(30.80m);
     }
 
     [Fact]
-    public void OperadorMultiplicacao_DeveRetornarResultadoCorreto()
+    public void MultiplicationOperator_ShouldReturnCorrectResult()
     {
-        var dinheiro = Dinheiro.Criar(25.00m);
+        var dinheiro = Money.Create(25.00m);
 
         var resultado = dinheiro * 3;
 
-        resultado.Valor.Should().Be(75.00m);
+        resultado.Value.Should().Be(75.00m);
     }
 
     [Fact]
-    public void ConversaoImplicita_DeveRetornarDecimal()
+    public void ImplicitConversion_ShouldReturnDecimal()
     {
-        var dinheiro = Dinheiro.Criar(99.99m);
+        var dinheiro = Money.Create(99.99m);
 
         decimal valor = dinheiro;
 

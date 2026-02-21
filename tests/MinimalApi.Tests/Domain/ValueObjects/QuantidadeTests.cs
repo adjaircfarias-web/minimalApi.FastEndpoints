@@ -6,74 +6,74 @@ namespace MinimalApi.Tests.Domain.ValueObjects;
 public class QuantidadeTests
 {
     [Fact]
-    public void Criar_ComValorPositivo_DeveCriarInstancia()
+    public void Create_WithPositiveValue_ShouldCreateInstance()
     {
-        var quantidade = Quantidade.Criar(10);
+        var quantidade = Quantity.Create(10);
 
-        quantidade.Valor.Should().Be(10);
+        quantidade.Value.Should().Be(10);
     }
 
     [Fact]
-    public void Criar_ComValorZero_DeveCriarInstancia()
+    public void Create_WithZeroValue_ShouldCreateInstance()
     {
-        var quantidade = Quantidade.Criar(0);
+        var quantidade = Quantity.Create(0);
 
-        quantidade.Valor.Should().Be(0);
+        quantidade.Value.Should().Be(0);
     }
 
     [Fact]
-    public void Criar_ComValorNegativo_DeveLancarArgumentException()
+    public void Create_WithNegativeValue_ShouldThrowArgumentException()
     {
-        var act = () => Quantidade.Criar(-1);
+        var act = () => Quantity.Create(-1);
 
         act.Should().Throw<ArgumentException>()
-            .WithMessage("*negativa*");
+            .WithMessage("*negative*");
     }
 
     [Fact]
-    public void TemEstoqueSuficiente_QuandoSuficiente_DeveRetornarTrue()
+    public void HasEnoughStock_WhenSufficient_ShouldReturnTrue()
     {
-        var quantidade = Quantidade.Criar(10);
+        var quantidade = Quantity.Create(10);
 
-        quantidade.TemEstoqueSuficiente(5).Should().BeTrue();
+        quantidade.HasEnoughStock(5).Should().BeTrue();
     }
 
     [Fact]
-    public void TemEstoqueSuficiente_QuandoInsuficiente_DeveRetornarFalse()
+    public void HasEnoughStock_WhenInsufficient_ShouldReturnFalse()
     {
-        var quantidade = Quantidade.Criar(3);
+        var quantidade = Quantity.Create(3);
 
-        quantidade.TemEstoqueSuficiente(5).Should().BeFalse();
+        quantidade.HasEnoughStock(5).Should().BeFalse();
     }
 
     [Fact]
-    public void Subtrair_ComQuantidadeValida_DeveRetornarNovaQuantidade()
+    public void Subtract_WithValidQuantity_ShouldReturnNewQuantity()
     {
-        var quantidade = Quantidade.Criar(10);
+        var quantidade = Quantity.Create(10);
 
-        var resultado = quantidade.Subtrair(3);
+        var resultado = quantidade.Subtract(3);
 
-        resultado.Valor.Should().Be(7);
+        resultado.Value.Should().Be(7);
     }
 
     [Fact]
-    public void Subtrair_ComQuantidadeMaiorQueEstoque_DeveLancarException()
+    public void Subtract_WithQuantityGreaterThanStock_ShouldThrowException()
     {
-        var quantidade = Quantidade.Criar(5);
+        var quantidade = Quantity.Create(5);
 
-        var act = () => quantidade.Subtrair(10);
+        var act = () => quantidade.Subtract(10);
 
         act.Should().Throw<InvalidOperationException>()
-            .WithMessage("*insuficiente*");
+            .WithMessage("*insufficient*");
     }
 
     [Fact]
-    public void Adicionar_DeveRetornarQuantidadeSomada()
+    public void Add_ShouldReturnSummedQuantity()
     {
-        var quantidade = Quantidade.Criar(10);
+        var quantidade = Quantity.Create(10);
 
-        var resultado = quantidade.Adicionar(5);
+        var resultado = quantidade.Add(5);
 
-        resultado.Valor.Should().Be(15);
+        resultado.Value.Should().Be(15);
     }
 }
